@@ -21,14 +21,14 @@
 }
 
 .container {
-  max-width: var(--container-max);
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 80px);
+  padding: 0 clamp(16px, 2.5vw, 40px);
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: clamp(12px, 2vw, 24px);
 }
 
 /* Logo */
@@ -89,18 +89,24 @@
 .links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(10px, 1.2vw, 20px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 1;
 }
 
 .link {
-  font-size: 12px;
+  font-size: clamp(11px, 0.8vw, 12px);
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-secondary);
   transition: color var(--transition-fast);
   position: relative;
-  padding-bottom: 4px;
+  padding: 4px 2px;
+  white-space: nowrap;
+  display: inline-block;
 }
 
 .link::after {
@@ -144,6 +150,7 @@
   padding: 4px 10px;
   border-radius: 20px;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .adminBadgeLink:hover {
@@ -153,6 +160,7 @@
 
 .cta {
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* Hamburger */
@@ -226,7 +234,7 @@
   justify-content: center;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1200px) {
   .links {
     display: none !important;
   }
@@ -237,3 +245,4 @@
     display: block;
   }
 }
+
