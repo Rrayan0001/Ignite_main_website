@@ -235,6 +235,105 @@
   line-height: 1.6;
 }
 
+/* Pricing Rate Cards */
+.rateSection {
+  margin-bottom: 64px;
+}
+
+.rateTitle {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: 0.02em;
+  margin-bottom: 32px;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.rateGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.rateCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rateCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 16px;
+}
+
+.rateCardTitle {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+
+.rateCardBadge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-tomato);
+  background: var(--accent-tomato-dim);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.rateTable {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rateRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+
+.rateLabel {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.rateSublabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.rateMath {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--accent-tomato);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rateMathSub {
+  font-size: 11px;
+  font-family: var(--font-body);
+  color: var(--text-muted);
+}
+
 @media (max-width: 900px) {
   .hero {
     margin-top: 64px;
@@ -250,6 +349,10 @@
   .featuresGrid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .rateGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
@@ -257,3 +360,4 @@
     grid-template-columns: 1fr;
   }
 }
+

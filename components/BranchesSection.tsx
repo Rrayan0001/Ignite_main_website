@@ -11,6 +11,8 @@ import {
   BRANCH_2_MAP_EMBED,
   PHONE_NUMBER,
   PHONE_TEL,
+  PRIME_CONTACTS_DISPLAY,
+  PRIME_PHONE_1,
 } from '@/lib/constants';
 import styles from './BranchesSection.module.css';
 
@@ -120,7 +122,7 @@ export default function BranchesSection({ showTitle = true }: BranchesSectionPro
 
               <div className={styles.infoLine}>
                 <Phone size={18} className={styles.infoIcon} />
-                <a href={PHONE_TEL} className={styles.phoneLink}>{PHONE_NUMBER}</a>
+                <a href={`tel:${PRIME_PHONE_1}`} className={styles.phoneLink}>{PRIME_CONTACTS_DISPLAY}</a>
               </div>
 
               {/* Ignite Cafe Spotlight Banner */}

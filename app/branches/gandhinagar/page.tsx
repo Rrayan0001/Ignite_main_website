@@ -1,19 +1,21 @@
 import Link from 'next/link';
-import { MapPin, Phone, Clock, ArrowLeft, Flame, Coffee, ShieldCheck, Users } from 'lucide-react';
+import { MapPin, Phone, Clock, ArrowLeft, Flame, Coffee, ShieldCheck, Users, Dumbbell } from 'lucide-react';
 import {
   BRANCH_2_ADDRESS,
   BRANCH_2_MAP_EMBED,
-  PHONE_NUMBER,
-  PHONE_TEL,
-  OPERATING_HOURS_WEEKDAY,
-  OPERATING_HOURS_SUNDAY,
+  PRIME_CONTACTS_DISPLAY,
+  PRIME_PHONE_1,
+  PRIME_OPERATING_HOURS_WEEKDAY,
+  PRIME_OPERATING_HOURS_SUNDAY,
   CAFE_HOURS,
+  GENERAL_MEMBERSHIP_PLANS,
+  PERSONAL_TRAINING_PLANS,
 } from '@/lib/constants';
 import styles from './page.module.css';
 
 export const metadata = {
-  title: 'Ignite Prime (Gandhi Nagar) — IGNITE FITNESS Gym Dharwad',
-  description: 'Visit Ignite Prime in Gandhi Nagar, Dharwad. CrossFit arena, in-house Ignite Cafe, and 1-on-1 personal training.',
+  title: 'Ignite Prime (Gandhi Nagar) — Official Rates & Facilities | IGNITE FITNESS Gym Dharwad',
+  description: 'Visit Ignite Prime in Gandhi Nagar, Dharwad. Official gym membership rates, personal training plans, CrossFit arena, and in-house Ignite Cafe.',
 };
 
 export default function GandhinagarBranchPage() {
@@ -32,7 +34,7 @@ export default function GandhinagarBranchPage() {
             <span className={styles.accent}>IGNITE PRIME</span>.
           </h1>
           <p className={styles.heroSub}>
-            Our premium facility in Gandhi Nagar featuring CrossFit, an in-house nutrition cafe, and dedicated 1-on-1 personal training.
+            Our flagship facility in Gandhi Nagar featuring CrossFit, an in-house nutrition cafe, and 1-on-1 personal training.
           </p>
         </div>
       </section>
@@ -56,19 +58,19 @@ export default function GandhinagarBranchPage() {
               <div className={styles.infoCard} data-aos="fade-up" data-aos-delay="100">
                 <div className={styles.infoCardHeader}>
                   <Phone size={20} color="var(--accent-tomato)" />
-                  <h3 className={styles.infoCardTitle}>CONTACT</h3>
+                  <h3 className={styles.infoCardTitle}>DESK CONTACT</h3>
                 </div>
-                <a href={PHONE_TEL} className={styles.phoneLink}>{PHONE_NUMBER}</a>
+                <a href={`tel:${PRIME_PHONE_1}`} className={styles.phoneLink}>{PRIME_CONTACTS_DISPLAY}</a>
               </div>
 
               {/* Hours */}
               <div className={styles.infoCard} data-aos="fade-up" data-aos-delay="200">
                 <div className={styles.infoCardHeader}>
                   <Clock size={20} color="var(--accent-tomato)" />
-                  <h3 className={styles.infoCardTitle}>OPERATING HOURS</h3>
+                  <h3 className={styles.infoCardTitle}>GYM TIMINGS</h3>
                 </div>
-                <p className={styles.infoCardText}>{OPERATING_HOURS_WEEKDAY}</p>
-                <p className={styles.infoCardText}>{OPERATING_HOURS_SUNDAY}</p>
+                <p className={styles.infoCardText}>{PRIME_OPERATING_HOURS_WEEKDAY}</p>
+                <p className={styles.infoCardText} style={{ color: 'var(--accent-tomato)', fontWeight: 600 }}>{PRIME_OPERATING_HOURS_SUNDAY}</p>
               </div>
 
               {/* Cafe Hours */}
@@ -81,7 +83,7 @@ export default function GandhinagarBranchPage() {
               </div>
             </div>
 
-            {/* Right Column: Map & Features */}
+            {/* Right Column: Map */}
             <div className={styles.mapColumn}>
               <div className={styles.mapWrap} data-aos="fade-up" data-aos-delay="100">
                 <iframe
@@ -93,6 +95,71 @@ export default function GandhinagarBranchPage() {
                   loading="lazy"
                   title="Ignite Prime Gandhi Nagar Map"
                 />
+              </div>
+            </div>
+          </div>
+
+          {/* Pricing Rate Cards */}
+          <div className={styles.rateSection} data-aos="fade-up">
+            <h2 className={styles.rateTitle}>
+              OFFICIAL <span className={styles.accent}>PRICING & PACKAGES</span>
+            </h2>
+            
+            <div className={styles.rateGrid}>
+              {/* General Membership Rate Card */}
+              <div className={`${styles.rateCard} card-press`}>
+                <div className={styles.rateCardHeader}>
+                  <div>
+                    <h3 className={styles.rateCardTitle}>GENERAL MEMBERSHIP</h3>
+                    <p className={styles.rateSublabel}>Gym & Functional Training Access</p>
+                  </div>
+                  <span className={styles.rateCardBadge}>Reg Fee ₹500</span>
+                </div>
+
+                <div className={styles.rateTable}>
+                  {GENERAL_MEMBERSHIP_PLANS.map((plan) => (
+                    <div key={plan.id} className={styles.rateRow}>
+                      <div>
+                        <div className={styles.rateLabel}>{plan.duration}</div>
+                        <div className={styles.rateSublabel}>Registration Fee: ₹{plan.regFee}</div>
+                      </div>
+                      <div className={styles.rateMath}>
+                        <span>₹{plan.fee.toLocaleString()}</span>
+                        <span className={styles.rateMathSub}>(+ ₹{plan.regFee})</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Personal Training Rate Card */}
+              <div className={`${styles.rateCard} card-press`}>
+                <div className={styles.rateCardHeader}>
+                  <div>
+                    <h3 className={styles.rateCardTitle}>PERSONAL TRAINING</h3>
+                    <p className={styles.rateSublabel}>1-on-1 & Group of 2 Certified Coaching</p>
+                  </div>
+                  <span className={styles.rateCardBadge}>Reg Fee ₹500</span>
+                </div>
+
+                <div className={styles.rateTable}>
+                  {PERSONAL_TRAINING_PLANS.map((pt) => (
+                    <div key={pt.id} className={styles.rateRow}>
+                      <div>
+                        <div className={styles.rateLabel}>
+                          {pt.duration} <span style={{ fontSize: 12, color: 'var(--accent-tomato)' }}>({pt.type})</span>
+                        </div>
+                        <div className={styles.rateSublabel}>
+                          Reg: ₹{pt.regFee} {pt.perPerson ? '· per person' : ''}
+                        </div>
+                      </div>
+                      <div className={styles.rateMath}>
+                        <span>₹{pt.fee.toLocaleString()}</span>
+                        {pt.perPerson && <span className={styles.rateMathSub}>/ person</span>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -145,15 +212,15 @@ export default function GandhinagarBranchPage() {
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <a
-                href="https://wa.me/918197917330?text=Hi%20Ignite%20Fitness%20Dharwad%2C%20I%20want%20to%20join%20the%20Gandhi%20Nagar%20Branch."
+                href={`https://wa.me/91${PRIME_PHONE_1}?text=Hi%20Ignite%20Prime%20Dharwad%2C%20I%20want%20to%20enquire%20about%20membership.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
               >
                 <span>Chat on WhatsApp</span>
               </a>
-              <a href="tel:+918197917330" className="btn btn-outline">
-                <span>Call +91 81979 17330</span>
+              <a href={`tel:${PRIME_PHONE_1}`} className="btn btn-outline">
+                <span>Call {PRIME_CONTACTS_DISPLAY}</span>
               </a>
             </div>
           </div>
@@ -162,3 +229,4 @@ export default function GandhinagarBranchPage() {
     </main>
   );
 }
+

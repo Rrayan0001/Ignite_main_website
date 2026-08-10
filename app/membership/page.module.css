@@ -140,6 +140,17 @@
   color: var(--accent-tomato);
 }
 
+.regBadge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-tomato);
+  background: rgba(255, 59, 48, 0.12);
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 59, 48, 0.25);
+  margin-left: 4px;
+}
+
 .planDesc {
   font-size: 13px;
   color: var(--text-muted);
@@ -176,6 +187,102 @@
 .cta {
   width: 100%;
   justify-content: center;
+}
+
+/* Personal Training Section */
+.ptSection {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ptHeader {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.ptGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.ptCard {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ptCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 59, 48, 0.4);
+}
+
+.ptCardTitle {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ptCardBadge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-tomato);
+  background: var(--accent-tomato-dim);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.ptCardDesc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ptRatesList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ptRateRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+
+.ptDuration {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.ptPrice {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--accent-tomato);
+}
+
+.ptNote {
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
 /* FAQ */
@@ -235,6 +342,11 @@
     gap: 24px;
   }
 
+  .ptGrid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
   .faqGrid {
     grid-template-columns: 1fr !important;
   }
@@ -243,3 +355,4 @@
     font-size: clamp(38px, 10vw, 56px);
   }
 }
+

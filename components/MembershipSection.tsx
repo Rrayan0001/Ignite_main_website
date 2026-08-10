@@ -6,8 +6,9 @@ const plans = [
   {
     id: 'monthly',
     name: '1-Month',
-    price: 'Enquire',
-    period: 'flexible pass',
+    price: '₹2,500',
+    regFee: '₹500 Reg Fee',
+    period: 'general membership',
     popular: false,
     desc: 'Perfect for short-term visitors & trial workouts.',
     features: [
@@ -22,8 +23,9 @@ const plans = [
   {
     id: 'quarterly',
     name: '3-Month',
-    price: 'Quarterly',
-    period: 'membership',
+    price: '₹6,500',
+    regFee: '₹500 Reg Fee',
+    period: '90-day pass',
     popular: false,
     desc: 'Structured 90-day conditioning and body goal target.',
     features: [
@@ -38,8 +40,9 @@ const plans = [
   {
     id: 'biannual',
     name: '6-Month',
-    price: 'Half-Yearly',
-    period: 'most popular',
+    price: '₹8,500',
+    regFee: '₹500 Reg Fee',
+    period: 'half yearly',
     popular: true,
     saving: 'Best Value',
     desc: 'Our most recommended plan for steady transformations.',
@@ -56,8 +59,9 @@ const plans = [
   {
     id: 'annual',
     name: '12-Month',
-    price: 'Annual',
-    period: 'full year',
+    price: '₹14,500',
+    regFee: '₹500 Reg Fee',
+    period: 'annual pass',
     popular: false,
     saving: 'Max Savings',
     desc: 'Maximum savings & priority trainer scheduling for 1 full year.',
@@ -87,7 +91,7 @@ export default function MembershipSection() {
             YOUR <span style={{ color: 'var(--accent-tomato)' }}>MEMBERSHIP</span>.
           </h2>
           <p className="body-lg" style={{ maxWidth: 560 }} data-aos="fade-up" data-aos-delay="300">
-            Choose the membership tier that fits your goals. Visit us at Malmaddi or Gandhi Nagar, Dharwad or call +91 81979 17330.
+            Choose the membership tier that fits your goals. Visit us at Malmaddi or Gandhi Nagar, Dharwad or call 9538985140 / 7676502365.
           </p>
         </div>
 
@@ -116,6 +120,7 @@ export default function MembershipSection() {
 
               <div className={styles.priceRow}>
                 <span className={styles.price}>{plan.price}</span>
+                <span className={styles.regBadge}>+ {plan.regFee}</span>
               </div>
 
               <p className={styles.planDesc}>{plan.desc}</p>
@@ -142,12 +147,13 @@ export default function MembershipSection() {
         </div>
 
         <div className={styles.footnote}>
-          <p>For exact promotional pricing and student offers, contact Ignite Fitness Dharwad at +91 81979 17330.</p>
+          <p>Registration Fee of ₹500 applies to all new memberships. For Personal Training rates (Individual & Group of 2), view full details below.</p>
           <Link href="/membership" className={styles.footnoteLink} id="membership-full-link">
-            View full membership details & FAQs →
+            View full membership details, PT packages & FAQs →
           </Link>
         </div>
       </div>
     </section>
   );
 }
+

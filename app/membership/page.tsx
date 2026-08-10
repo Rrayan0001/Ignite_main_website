@@ -3,16 +3,17 @@ import styles from './page.module.css';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Membership — IGNITE FITNESS Gym Dharwad',
-  description: 'Explore Ignite Fitness membership plans in Dharwad. Monthly, 3-Month, 6-Month, and 12-Month Annual options available.',
+  title: 'Membership & Personal Training Pricing — IGNITE FITNESS Gym Dharwad',
+  description: 'Explore Ignite Fitness & Ignite Prime official membership plans and personal training packages in Dharwad.',
 };
 
-const plans = [
+const generalPlans = [
   {
     id: 'monthly',
     name: '1-Month',
-    price: 'Monthly',
-    period: 'pass',
+    price: '₹2,500',
+    regFee: '₹500 Reg Fee',
+    period: 'general membership',
     popular: false,
     desc: 'Flexible 1-month pass for trial training and short-term workouts.',
     features: [
@@ -27,8 +28,9 @@ const plans = [
   {
     id: 'quarterly',
     name: '3-Month',
-    price: 'Quarterly',
-    period: 'membership',
+    price: '₹6,500',
+    regFee: '₹500 Reg Fee',
+    period: '90-day pass',
     popular: false,
     desc: 'Structured 90-day conditioning for body weight targets.',
     features: [
@@ -43,8 +45,9 @@ const plans = [
   {
     id: 'biannual',
     name: '6-Month',
-    price: 'Half-Yearly',
-    period: 'most popular',
+    price: '₹8,500',
+    regFee: '₹500 Reg Fee',
+    period: 'half yearly',
     popular: true,
     saving: 'Best Value',
     desc: 'Our most recommended plan for steady physical transformation.',
@@ -61,8 +64,9 @@ const plans = [
   {
     id: 'annual',
     name: '12-Month',
-    price: 'Annual',
-    period: 'full year',
+    price: '₹14,500',
+    regFee: '₹500 Reg Fee',
+    period: 'annual pass',
     popular: false,
     saving: 'Max Savings',
     desc: 'Maximum savings & priority trainer scheduling for 1 full year.',
@@ -78,22 +82,32 @@ const plans = [
   },
 ];
 
+const ptIndividualPlans = [
+  { duration: '1 Month', fee: '₹8,000', regFee: '₹500 Reg Fee' },
+  { duration: '3 Months', fee: '₹19,500', regFee: '₹500 Reg Fee' },
+];
+
+const ptGroupPlans = [
+  { duration: '1 Month', fee: '₹7,000', perPerson: 'per person', regFee: '₹500 Reg Fee' },
+  { duration: '3 Months', fee: '₹16,500', perPerson: 'per person', regFee: '₹500 Reg Fee' },
+];
+
 const faqs = [
   {
     q: 'Where is Ignite Fitness located in Dharwad?',
     a: 'We have two branches on PB Road: 1) Malmaddi Branch (2nd Floor, SP Laxmi Heights, near NTTF BRTS Bus Stop) and 2) Ignite Prime (4th Floor, Business Center, Gandhinagar).',
   },
   {
-    q: 'Can I visit for a free trial or tour?',
-    a: 'Yes, we welcome newcomers for a facility tour and trial workout! Call us at +91 81979 17330 or fill out the contact form.',
+    q: 'What are the contact numbers for Ignite Prime (Gandhinagar)?',
+    a: 'You can reach Ignite Prime desk directly at 9538985140 or 7676502365.',
   },
   {
     q: 'Are personal trainers certified?',
     a: 'Yes! All personal trainers at Ignite Fitness are certified fitness professionals trained in movement biomechanics, form correction, and custom workout programming.',
   },
   {
-    q: 'What are the operating hours?',
-    a: 'We are open Monday through Saturday from 6:00 AM to 11:00 PM. We are closed on Sundays.',
+    q: 'What are the gym operating hours?',
+    a: 'Monday through Saturday: 6:00 AM to 11:00 PM across all branches. Sunday hours at Ignite Prime (Gandhinagar) are 7:00 AM to 11:00 AM.',
   },
 ];
 
@@ -104,22 +118,32 @@ export default function MembershipPage() {
       <section className={styles.hero}>
         <div className={styles.heroBg} />
         <div className={styles.heroContent} data-aos="fade-up">
-          <p className="label">Membership Options</p>
+          <p className="label">Membership & Personal Training</p>
           <h1 className={styles.heroTitle}>
             CHOOSE YOUR<br />
             <span className={styles.accent}>PATH</span>.
           </h1>
           <p className={styles.heroSub}>
-            Flexible membership plans designed for goal commitment.
+            Official membership plans and dedicated personal training packages for Ignite Prime & Ignite Fitness Dharwad.
           </p>
         </div>
       </section>
 
-      {/* Pricing Grid */}
+      {/* General Membership Grid */}
       <section className="section">
         <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: 40 }} data-aos="fade-up">
+            <p className="label">General Gym Membership</p>
+            <h2 className="display-md" style={{ marginTop: 8 }}>
+              GENERAL <span style={{ color: 'var(--accent-tomato)' }}>MEMBERSHIP</span>
+            </h2>
+            <p className="body-md" style={{ marginTop: 8, color: 'var(--text-muted)' }}>
+              Registration fee of ₹500 applies to all package types.
+            </p>
+          </div>
+
           <div className={styles.pricingGrid}>
-            {plans.map((plan, i) => (
+            {generalPlans.map((plan, i) => (
               <div
                 key={plan.id}
                 className={`${styles.card} ${plan.popular ? styles.popular : ''} card-press`}
@@ -139,6 +163,7 @@ export default function MembershipPage() {
 
                 <div className={styles.priceRow}>
                   <span className={styles.price}>{plan.price}</span>
+                  <span className={styles.regBadge}>+ {plan.regFee}</span>
                 </div>
 
                 <p className={styles.planDesc}>{plan.desc}</p>
@@ -160,6 +185,75 @@ export default function MembershipPage() {
                 </Link>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Personal Training Section */}
+      <section className={`section ${styles.ptSection}`}>
+        <div className="container">
+          <div className={styles.ptHeader} data-aos="fade-up">
+            <p className="label">1-on-1 & Small Group Coaching</p>
+            <h2 className="display-md" style={{ marginTop: 8 }}>
+              PERSONAL <span style={{ color: 'var(--accent-tomato)' }}>TRAINING</span>
+            </h2>
+            <p className="body-md" style={{ marginTop: 8, color: 'var(--text-muted)' }}>
+              Accelerate your results with dedicated bio-mechanics certified coaching.
+            </p>
+          </div>
+
+          <div className={styles.ptGrid}>
+            {/* Individual Card */}
+            <div className={`${styles.ptCard} card-press`} data-aos="zoom-in" data-aos-delay="100">
+              <div className={styles.ptCardTitle}>
+                <span>Individual 1-on-1 PT</span>
+                <span className={styles.ptCardBadge}>Dedicated Coach</span>
+              </div>
+              <p className={styles.ptCardDesc}>
+                1-on-1 personalized attention, customized workout regime, posture correction, and diet planning.
+              </p>
+              <div className={styles.ptRatesList}>
+                {ptIndividualPlans.map((plan, idx) => (
+                  <div key={idx} className={styles.ptRateRow}>
+                    <div>
+                      <div className={styles.ptDuration}>{plan.duration}</div>
+                      <div className={styles.ptNote}>+ {plan.regFee}</div>
+                    </div>
+                    <div className={styles.ptPrice}>{plan.fee}</div>
+                  </div>
+                ))}
+              </div>
+              <Link href="/contact" className="btn btn-primary" style={{ marginTop: 'auto', justifyContent: 'center' }}>
+                Book Individual PT
+              </Link>
+            </div>
+
+            {/* Group of 2 Card */}
+            <div className={`${styles.ptCard} card-press`} data-aos="zoom-in" data-aos-delay="200">
+              <div className={styles.ptCardTitle}>
+                <span>Group of 2 PT</span>
+                <span className={styles.ptCardBadge}>Partner Pass</span>
+              </div>
+              <p className={styles.ptCardDesc}>
+                Train with a gym partner or buddy with full certified trainer supervision at a discounted per-person rate.
+              </p>
+              <div className={styles.ptRatesList}>
+                {ptGroupPlans.map((plan, idx) => (
+                  <div key={idx} className={styles.ptRateRow}>
+                    <div>
+                      <div className={styles.ptDuration}>{plan.duration}</div>
+                      <div className={styles.ptNote}>+ {plan.regFee} ({plan.perPerson})</div>
+                    </div>
+                    <div className={styles.ptPrice}>
+                      {plan.fee} <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>/ person</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Link href="/contact" className="btn btn-outline" style={{ marginTop: 'auto', justifyContent: 'center' }}>
+                Book Group of 2 PT
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -188,3 +282,4 @@ export default function MembershipPage() {
     </main>
   );
 }
+

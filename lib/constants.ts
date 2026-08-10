@@ -5,6 +5,11 @@ export const PHONE_NUMBER = '+91 81979 17330';
 export const PHONE_RAW = '+918197917330';
 export const PHONE_TEL = 'tel:+918197917330';
 
+// Ignite Prime Direct Contacts
+export const PRIME_PHONE_1 = '9538985140';
+export const PRIME_PHONE_2 = '7676502365';
+export const PRIME_CONTACTS_DISPLAY = '9538985140, 7676502365';
+
 export const WHATSAPP_LINK = 'https://wa.me/918197917330';
 export const INSTAGRAM_LINK = 'https://instagram.com/theignitefitnessdharwad';
 export const YOUTUBE_LINK = 'https://youtube.com/@ignitefitnessdharwad';
@@ -21,4 +26,26 @@ export const BRANCH_2_MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m
 
 export const OPERATING_HOURS_WEEKDAY = 'Monday – Saturday: 6:00 AM – 11:00 PM';
 export const OPERATING_HOURS_SUNDAY = 'Sunday: Closed';
+
+export const PRIME_OPERATING_HOURS_WEEKDAY = 'Monday – Saturday: 6:00 AM – 11:00 PM';
+export const PRIME_OPERATING_HOURS_SUNDAY = 'Sunday: 7:00 AM – 11:00 AM';
 export const CAFE_HOURS = 'Monday – Saturday: 7:00 AM – 9:30 PM';
+
+// General Membership Rates (Ignite Prime)
+export const REGISTRATION_FEE = 500;
+
+export const GENERAL_MEMBERSHIP_PLANS = [
+  { id: '1month', duration: '1 Month', regFee: 500, fee: 2500, total: 3000 },
+  { id: '3months', duration: '3 Months', regFee: 500, fee: 6500, total: 7000 },
+  { id: '6months', duration: '6 Months', regFee: 500, fee: 8500, total: 9000 },
+  { id: '1year', duration: '1 Year', regFee: 500, fee: 14500, total: 15000 },
+];
+
+// Personal Training Rates (Ignite Prime)
+export const PERSONAL_TRAINING_PLANS = [
+  { id: 'pt_1m_ind', duration: '1 Month', type: 'Individual', regFee: 500, fee: 8000, perPerson: false },
+  { id: 'pt_3m_ind', duration: '3 Months', type: 'Individual', regFee: 500, fee: 19500, perPerson: false },
+  { id: 'pt_1m_grp2', duration: '1 Month', type: 'Group of 2', regFee: 500, fee: 7000, perPerson: true },
+  { id: 'pt_3m_grp2', duration: '3 Months', type: 'Group of 2', regFee: 500, fee: 16500, perPerson: true },
+];
+

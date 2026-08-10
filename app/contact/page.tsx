@@ -4,14 +4,17 @@ import { WhatsAppIcon } from '@/components/Icons';
 import {
   PHONE_NUMBER,
   PHONE_TEL,
+  PRIME_CONTACTS_DISPLAY,
+  PRIME_PHONE_1,
   WHATSAPP_LINK,
   BRANCH_1_ADDRESS,
   BRANCH_2_ADDRESS,
+  PRIME_OPERATING_HOURS_SUNDAY,
 } from '@/lib/constants';
 
 export const metadata = {
-  title: 'Contact Us — IGNITE FITNESS Gym Dharwad',
-  description: 'Connect directly with Ignite Fitness Dharwad on PB Road. Direct WhatsApp, phone line, and branch locations.',
+  title: 'Contact Us — IGNITE FITNESS & IGNITE PRIME Dharwad',
+  description: 'Connect directly with Ignite Fitness Dharwad on PB Road. Direct WhatsApp, phone lines for Malmaddi & Ignite Prime Gandhinagar.',
 };
 
 export default function ContactPage() {
@@ -57,6 +60,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className={styles.cardTitle}>Malmaddi Branch (Main)</h3>
                     <p className={styles.cardText}>{BRANCH_1_ADDRESS}</p>
+                    <p className={styles.cardText} style={{ marginTop: 4, fontWeight: 600 }}>Phone: {PHONE_NUMBER}</p>
                   </div>
                 </div>
 
@@ -65,22 +69,20 @@ export default function ContactPage() {
                   <div>
                     <h3 className={styles.cardTitle}>Ignite Prime (Gandhi Nagar)</h3>
                     <p className={styles.cardText}>{BRANCH_2_ADDRESS}</p>
+                    <p className={styles.cardText} style={{ marginTop: 4, fontWeight: 600, color: 'var(--accent-tomato)' }}>
+                      Desk: {PRIME_CONTACTS_DISPLAY}
+                    </p>
                   </div>
                 </div>
 
                 <div className={`${styles.card} card-press`} data-aos="fade-up" data-aos-delay="200">
-                  <Phone className={styles.cardIcon} size={24} color="var(--accent-tomato)" />
-                  <div>
-                    <h3 className={styles.cardTitle}>Phone Line</h3>
-                    <p className={styles.cardText}>{PHONE_NUMBER}</p>
-                  </div>
-                </div>
-
-                <div className={`${styles.card} card-press`} data-aos="fade-up" data-aos-delay="300">
                   <Clock className={styles.cardIcon} size={24} color="#FFFFFF" />
                   <div>
                     <h3 className={styles.cardTitle}>Hours of Operation</h3>
-                    <p className={styles.cardText}>Mon – Sat: 5:30 AM – 10:00 PM | Sun: Closed</p>
+                    <p className={styles.cardText}>Mon – Sat: 6:00 AM – 11:00 PM (Both Branches)</p>
+                    <p className={styles.cardText} style={{ marginTop: 2, color: 'var(--accent-tomato)', fontWeight: 600 }}>
+                      Ignite Prime Sunday: 7:00 AM – 11:00 AM
+                    </p>
                   </div>
                 </div>
               </div>
@@ -111,12 +113,22 @@ export default function ContactPage() {
                     <ExternalLink size={18} />
                   </a>
 
-                  {/* Direct Call */}
-                  <a href={`tel:${PHONE_TEL}`} className={styles.actionBtnCall}>
+                  {/* Direct Call - Ignite Prime */}
+                  <a href={`tel:${PRIME_PHONE_1}`} className={styles.actionBtnCall}>
                     <Phone size={24} />
                     <div>
-                      <span className={styles.actionTitle}>Call {PHONE_NUMBER}</span>
-                      <span className={styles.actionSub}>Speak directly to front desk</span>
+                      <span className={styles.actionTitle}>Call Ignite Prime ({PRIME_PHONE_1})</span>
+                      <span className={styles.actionSub}>Gandhi Nagar Desk ({PRIME_CONTACTS_DISPLAY})</span>
+                    </div>
+                    <ExternalLink size={18} />
+                  </a>
+
+                  {/* Direct Call - Main */}
+                  <a href={PHONE_TEL} className={styles.actionBtnCall} style={{ background: 'rgba(255, 255, 255, 0.04)' }}>
+                    <Phone size={24} />
+                    <div>
+                      <span className={styles.actionTitle}>Call Main Desk ({PHONE_NUMBER})</span>
+                      <span className={styles.actionSub}>Malmaddi Main Facility</span>
                     </div>
                     <ExternalLink size={18} />
                   </a>
@@ -144,3 +156,4 @@ export default function ContactPage() {
     </main>
   );
 }
+
