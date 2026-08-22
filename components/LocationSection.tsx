@@ -41,7 +41,7 @@ export default function LocationSection() {
                 </div>
                 <div>
                   <span className={styles.cardTag}>Branch 1 · Main Facility</span>
-                  <h3 className={styles.cardTitle}>Malmaddi Branch</h3>
+                  <h3 className={styles.cardTitle}>IGNITE FITNESS</h3>
                 </div>
               </div>
               <p className={styles.cardAddr}>{BRANCH_1_ADDRESS}</p>

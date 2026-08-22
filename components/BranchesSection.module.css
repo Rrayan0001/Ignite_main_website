@@ -10,7 +10,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 28px;
   align-items: stretch;
 }
@@ -24,6 +24,8 @@
   flex-direction: column;
   justify-content: space-between;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
 .card:hover {
@@ -37,6 +39,63 @@
   background: linear-gradient(180deg, #222228 0%, #1A1A1E 100%);
 }
 
+/* Elite Card */
+.cardElite {
+  border-color: rgba(255, 215, 0, 0.3);
+  background: linear-gradient(160deg, #1c1a10 0%, #12110a 60%, #1a1a1e 100%);
+}
+
+.cardElite:hover {
+  border-color: rgba(255, 215, 0, 0.6);
+  box-shadow: 0 20px 50px rgba(255, 215, 0, 0.12);
+}
+
+/* Opening Soon Badge */
+.openingSoonBadge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* Logo row */
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.branchLogo {
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Elite icon wrap */
+.eliteIconWrap {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
 .cardHeader {
   margin-bottom: 20px;
 }
@@ -46,7 +105,6 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
 }
 
 .branchTag {
@@ -71,6 +129,18 @@
   border-radius: 20px;
 }
 
+.branchTagElite {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
 .cafeTag {
   display: inline-flex;
   align-items: center;
@@ -88,10 +158,17 @@
 
 .branchName {
   font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 36px);
+  font-size: clamp(22px, 3.5vw, 30px);
   letter-spacing: 0.04em;
   color: #FFFFFF;
   margin-top: 6px;
+}
+
+.eliteName {
+  color: #FFD700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: 0.08em;
 }
 
 .cardBody {
@@ -176,6 +253,63 @@
   border: 1px solid var(--border-subtle);
 }
 
+/* Elite Teaser */
+.eliteTeaser {
+  background: rgba(255, 215, 0, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.eliteTeaserText {
+  font-size: 13px;
+  color: #C9A94B;
+  line-height: 1.6;
+}
+
+.eliteCountdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px;
+  background: rgba(255, 215, 0, 0.04);
+  border: 1px dashed rgba(255, 215, 0, 0.25);
+  border-radius: 6px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.eliteCountdownLabel {
+  font-size: 12px;
+  color: #9B8A4A;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eliteCountdownTag {
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFD700;
+  letter-spacing: 0.12em;
+}
+
+.eliteComingSoonBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  border-radius: 6px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: default;
+}
+
 .cardFooter {
   display: flex;
   align-items: center;
@@ -185,7 +319,14 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 700px) {
   .grid {
     grid-template-columns: 1fr;
     gap: 24px;

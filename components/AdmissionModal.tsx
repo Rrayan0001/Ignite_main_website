@@ -78,7 +78,7 @@ export default function AdmissionModal({
           <div className={styles.branchFooterItem}>
             <MapPin size={18} color="var(--accent-tomato)" />
             <div>
-              <strong>Malmaddi Branch:</strong> 2nd Floor, SP Laxmi Heights, PB Road (near NTTF)
+              <strong>IGNITE FITNESS:</strong> 3rd Floor above Signature Saloon, SP ONYX Building, Near NTTF Bus Stop
             </div>
           </div>
           <div className={styles.branchFooterItem}>

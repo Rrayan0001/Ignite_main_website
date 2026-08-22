@@ -40,7 +40,7 @@ export default function Navbar() {
         <Link href="/" className={styles.logo} aria-label="IGNITE FITNESS Home">
           <div className={styles.logoImgWrap}>
             <Image
-              src="/bg_remove_logo.png"
+              src="/ignite_fitness_logo.png"
               alt="IGNITE FITNESS Logo"
               width={48}
               height={48}
@@ -50,7 +50,6 @@ export default function Navbar() {
           </div>
           <div className={styles.logoText}>
             <span className={styles.logoGiga}>IGNITE</span>
-            <span className={styles.logoFit}>FITNESS</span>
           </div>
         </Link>
 

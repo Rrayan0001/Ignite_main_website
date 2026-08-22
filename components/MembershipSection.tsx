@@ -4,6 +4,22 @@ import styles from './MembershipSection.module.css';
 
 const plans = [
   {
+    id: 'daypass',
+    name: 'Day Pass',
+    price: '₹250',
+    regFee: 'No Reg Fee',
+    period: 'single day access',
+    popular: false,
+    desc: 'Walk in, train hard. Full access for one full day — valid at all branches.',
+    features: [
+      'Full gym & strength zone access',
+      'Cardio suite access',
+      'Valid at all Ignite branches',
+      'No registration required',
+    ],
+    cta: 'Get Day Pass',
+  },
+  {
     id: 'monthly',
     name: '1-Month',
     price: '₹2,500',

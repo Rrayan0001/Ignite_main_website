@@ -72,7 +72,7 @@
   font-family: var(--font-display);
   font-size: clamp(96px, 24vw, 420px);
   font-weight: 900;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
   text-transform: uppercase;
   display: block;
@@ -80,7 +80,7 @@
   text-align: center;
   margin: 0;
   padding: 0;
-  line-height: 0.80;
+  line-height: 0.82;
   user-select: none;
   white-space: nowrap;
   overflow: visible;

@@ -73,7 +73,8 @@
 .logoGiga {
   font-family: var(--font-display);
   font-size: 20px;
-  letter-spacing: 0.1em;
+  font-weight: 900;
+  letter-spacing: 0.06em;
   color: var(--text-primary);
   line-height: 1.05;
 }
@@ -81,7 +82,8 @@
 .logoFit {
   font-family: var(--font-display);
   font-size: 14px;
-  letter-spacing: 0.2em;
+  font-weight: 900;
+  letter-spacing: 0.22em;
   color: var(--accent-tomato);
   line-height: 1;
 }

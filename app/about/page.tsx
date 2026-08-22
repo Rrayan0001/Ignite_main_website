@@ -53,15 +53,15 @@ export default function AboutPage() {
                 <span className={styles.statLabel}>Founded</span>
               </div>
               <div className={styles.statCard}>
-                <span className={styles.statVal}>2</span>
-                <span className={styles.statLabel}>PB Road Branches</span>
+                <span className={styles.statVal}>3</span>
+                <span className={styles.statLabel}>Branches</span>
               </div>
               <div className={styles.statCard}>
                 <span className={styles.statVal}>4.9★</span>
                 <span className={styles.statLabel}>Member Rating</span>
               </div>
               <div className={styles.statCard}>
-                <span className={styles.statVal}>60+kg</span>
+                <span className={styles.statVal}>50kg</span>
                 <span className={styles.statLabel}>Dumbbell Range</span>
               </div>
             </div>
@@ -192,11 +192,11 @@ export default function AboutPage() {
               JOIN US <span className={styles.accent}>TODAY!</span>
             </h2>
             <p className={styles.ctaText}>
-              No matter your age or fitness level, there’s a place for you at IGNITE FITNESS. Come in for a tour or try a free demo class. We’d love to meet you.
+              No matter your age or fitness level, there's a place for you at IGNITE FITNESS. Come in for a tour or try a day pass for just ₹250. We'd love to meet you.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/branches" className="btn btn-primary" id="about-join-btn">
-                <span>Book a Tour & Free Class</span>
+                <span>Book a Tour &amp; ₹250 Day Pass</span>
                 <ArrowUpRight size={16} />
               </Link>
               <Link href="/contact" className="btn btn-outline" id="about-contact-btn">

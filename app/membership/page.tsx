@@ -9,6 +9,22 @@ export const metadata: Metadata = {
 
 const generalPlans = [
   {
+    id: 'daypass',
+    name: 'Day Pass',
+    price: '₹250',
+    regFee: 'No Reg Fee',
+    period: 'single day access',
+    popular: false,
+    desc: 'Walk in and train for a full day. No registration needed — valid at all Ignite branches.',
+    features: [
+      'Full gym & strength zone access',
+      'Cardio suite access',
+      'Valid at all Ignite branches',
+      'No registration required',
+    ],
+    cta: 'Get Day Pass',
+  },
+  {
     id: 'monthly',
     name: '1-Month',
     price: '₹2,500',
@@ -95,7 +111,7 @@ const ptGroupPlans = [
 const faqs = [
   {
     q: 'Where is Ignite Fitness located in Dharwad?',
-    a: 'We have two branches on PB Road: 1) Malmaddi Branch (2nd Floor, SP Laxmi Heights, near NTTF BRTS Bus Stop) and 2) Ignite Prime (4th Floor, Business Center, Gandhinagar).',
+    a: 'We have 3 branches in Dharwad: 1) IGNITE FITNESS (3rd Floor above Signature Saloon, SP ONYX Building, Near NTTF Bus Stop), 2) Ignite Prime (4th Floor, Business Center, Gandhinagar), and 3) Ignite Elite (Opening Soon).',
   },
   {
     q: 'What are the contact numbers for Ignite Prime (Gandhinagar)?',

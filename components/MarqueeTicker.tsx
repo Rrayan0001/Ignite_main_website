@@ -9,7 +9,7 @@ const marqueeItems = [
   { text: 'MUSCLE HYPERTROPHY', highlight: true },
   { text: 'CROSSFIT ARENA', highlight: false },
   { text: '1-ON-1 PERSONAL TRAINING', highlight: true },
-  { text: 'HEAVY IRON ZONES (60KG+)', highlight: false },
+  { text: 'HEAVY IRON ZONES (50KG)', highlight: false },
   { text: 'PB ROAD DHARWAD', highlight: true },
   { text: 'IGNITE CAFE NUTRITION', highlight: false },
 ];

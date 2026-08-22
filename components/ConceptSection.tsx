@@ -18,9 +18,6 @@ export default function ConceptSection() {
             />
             <div className={styles.imageOverlay} />
           </div>
-          <div className={styles.imageTag}>
-            <span className={styles.imageTagText}>PB Road, Dharwad</span>
-          </div>
         </div>
 
         {/* Right: Content */}
@@ -39,14 +36,14 @@ export default function ConceptSection() {
             overload, and dedicated 1-on-1 certified coaching across our branches in Dharwad.
           </p>
 
-          <p className={styles.body} data-aos="fade-up" data-aos-delay="400">
-            From heavy dumbbell racks (2.5kg to 60+kg) and Olympic lifting platforms to precision cardio units
+          <p className={styles.body} data-aos="fade-up" data-aos-delay="350">
+            From heavy dumbbell racks (2.5kg to 50kg) and Olympic lifting platforms to precision cardio units
             and high-intensity CrossFit functional arenas, Ignite Fitness provides an empowering, judgment-free sanctuary for everyone.
           </p>
 
-          <div className={styles.pillars}>
+          <div className={styles.highlights} data-aos="fade-up" data-aos-delay="400">
             {[
-              { Icon: Dumbbell, title: 'Heavy Iron & Strength', desc: 'Dumbbells up to 60+kg, Olympic platforms & power cages' },
+              { Icon: Dumbbell, title: 'Heavy Iron & Strength', desc: 'Dumbbells up to 50kg, Olympic platforms & power cages' },
               { Icon: Activity, title: 'Biomechanics Coaching', desc: 'Certified trainers focusing on form, posture & injury prevention' },
               { Icon: Flame, title: 'CrossFit Arena', desc: 'Dedicated functional arena with battle ropes, kettlebells & TRX' },
             ].map(({ Icon, title, desc }, i) => (

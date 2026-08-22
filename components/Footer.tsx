@@ -61,7 +61,7 @@ export default function Footer() {
             Join Ignite Fitness
           </Link>
           <Link href="/contact" className="btn btn-outline" id="footer-trial-btn">
-            Book Free Trial
+            Book ₹250 Day Pass
           </Link>
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function Footer() {
           <div className={styles.brand} data-aos="fade-up">
             <Link href="/" className={styles.logo} aria-label="IGNITE FITNESS">
               <Image
-                src="/bg_remove_logo.png"
+              src="/ignite_fitness_logo.png"
                 alt="IGNITE FITNESS"
                 width={40}
                 height={40}

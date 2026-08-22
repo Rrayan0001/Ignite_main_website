@@ -94,7 +94,7 @@ export default function MalmaddiBranchPage() {
               <div className={styles.featureCard}>
                 <ShieldCheck size={28} color="var(--accent-tomato)" />
                 <h4 className={styles.featureTitle}>Heavy Iron & Free Weights</h4>
-                <p className={styles.featureDesc}>Dumbbells up to 60kg+, Olympic bars, and bumper plates for serious strength work.</p>
+                <p className={styles.featureDesc}>Dumbbells up to 50kg, Olympic bars, and bumper plates for serious strength work.</p>
               </div>
               <div className={styles.featureCard}>
                 <Flame size={28} color="var(--accent-tomato)" />

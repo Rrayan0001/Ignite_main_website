@@ -11,7 +11,7 @@ const testimonials = [
     role: 'Annual Member · PB Road Dharwad',
     rating: 5,
     avatar: 'P',
-    text: 'Ignite Fitness is hands down the best gym in Dharwad. The dumbbells up to 60+kg, power racks, and certified personal trainers helped me build significant muscle mass over the past year.',
+    text: 'Ignite Fitness is hands down the best gym in Dharwad. The dumbbells up to 50kg, power racks, and certified personal trainers helped me build significant muscle mass over the past year.',
   },
   {
     id: 2,
