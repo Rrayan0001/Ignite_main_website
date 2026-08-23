@@ -90,10 +90,10 @@ export default function WelcomeAnimation() {
           <div className={`${styles.logoGlowRing} ${ignited ? styles.logoGlowRingOn : ''}`} />
           <div className={styles.logoSlam}>
             <Image
-              src="/bg_remove_logo.png"
+              src="/welcome_logo.png"
               alt="IGNITE FITNESS"
-              width={130}
-              height={130}
+              width={180}
+              height={120}
               priority
               className={styles.logoImg}
             />

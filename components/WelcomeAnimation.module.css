@@ -324,8 +324,8 @@
 
 .logoImgWrap {
   position: relative;
-  width: 130px;
-  height: 130px;
+  width: 180px;
+  height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -500,7 +500,7 @@
 
   /* Logo: smaller on mobile */
   .logoImgWrap {
-    width: 90px;
+    width: 135px;
     height: 90px;
   }
 
