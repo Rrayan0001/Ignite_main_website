@@ -8,18 +8,18 @@ import styles from './AdmissionModal.module.css';
 interface AdmissionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  defaultBranch?: 'Branch 1: Malmaddi Branch (Main)' | 'Branch 2: Ignite Prime (Gandhi Nagar)';
+  defaultBranch?: 'Branch 1: IGNITE FITNESS' | 'Branch 1: Malmaddi Branch (Main)' | 'Branch 2: Ignite Prime (Gandhi Nagar)' | string;
   defaultPlan?: string;
 }
 
 export default function AdmissionModal({
   isOpen,
   onClose,
-  defaultBranch = 'Branch 1: Malmaddi Branch (Main)',
+  defaultBranch = 'Branch 1: IGNITE FITNESS',
 }: AdmissionModalProps) {
   if (!isOpen) return null;
 
-  const branchText = defaultBranch.includes('Malmaddi') ? 'Malmaddi' : 'Gandhi Nagar';
+  const branchText = defaultBranch.includes('Prime') || defaultBranch.includes('Gandhi') ? 'Gandhi Nagar' : 'Malmaddi';
   const whatsappUrl = `${WHATSAPP_LINK}?text=${encodeURIComponent(
     `Hi Ignite Fitness Dharwad, I would like to inquire about joining the ${branchText} branch.`
   )}`;
