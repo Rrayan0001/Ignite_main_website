@@ -57,10 +57,11 @@ export default function BranchesSection({ showTitle = true }: BranchesSectionPro
             <div className={styles.cardHeader}>
               <div className={styles.logoRow}>
                 <Image
-                  src="/ignite_fitness_logo.png"
+                  src="/ignite_welcome_logo.png"
                   alt="Ignite Fitness Logo"
-                  width={48}
-                  height={48}
+                  width={64}
+                  height={44}
+                  style={{ width: 'auto', height: '44px' }}
                   className={styles.branchLogo}
                 />
                 <span className={styles.branchTag}>Branch 1 · Main Facility</span>

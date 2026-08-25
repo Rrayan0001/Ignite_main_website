@@ -41,24 +41,27 @@
 }
 
 .logoImgWrap {
-  width: 44px;
+  width: auto;
   height: 44px;
   border-radius: 8px;
-  overflow: hidden;
+  overflow: visible;
   flex-shrink: 0;
   background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: transform var(--transition-fast), filter var(--transition-fast);
 }
 
 .logoImgWrap:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 16px var(--accent-tomato-glow);
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 12px var(--accent-tomato-glow));
 }
 
 .logoImg {
+  width: auto;
+  height: 40px;
+  max-height: 100%;
   object-fit: contain;
   display: block;
 }

@@ -1,7 +1,10 @@
 .hero {
   position: relative;
   width: 100%;
+  height: 100vh;
+  height: 100dvh;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -21,12 +24,20 @@
   inset: 0;
   opacity: 0;
   transition: opacity 1.2s ease-in-out, transform 8s ease-out;
-  transform: scale(1.05);
+  transform: translate3d(0, 0, 0) scale(1.06);
+  will-change: opacity, transform;
+}
+
+/* The actual <img> inside next/image fill */
+.slideImg {
+  object-fit: cover;
+  object-position: center 40%;
+  transition: object-position 0s;
 }
 
 .slideActive {
   opacity: 1;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .overlay {
@@ -39,13 +50,11 @@
 .overlayGradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(15, 15, 17, 0.1) 50%,
-    rgba(15, 15, 17, 0.75) 80%,
-    rgba(15, 15, 17, 0.98) 100%
-  );
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(15, 15, 17, 0.1) 45%,
+      rgba(15, 15, 17, 0.75) 78%,
+      rgba(15, 15, 17, 0.98) 100%);
   z-index: 3;
 }
 
@@ -54,10 +63,14 @@
   position: relative;
   z-index: 10;
   width: 100%;
+  height: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  padding-bottom: 0;
+  overflow: hidden;
 }
 
 /* ─── Bottom area: giant IGNITE title + badge ── */
@@ -65,14 +78,18 @@
   position: relative;
   width: 100%;
   line-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: 0;
 }
 
 /* The giant display text */
 .brandTitle {
-  font-family: var(--font-display);
-  font-size: clamp(96px, 24vw, 420px);
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-family: 'Bebas Neue', 'Big Shoulders Display', sans-serif;
+  font-size: clamp(150px, 31vw, 500px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: #FFFFFF;
   text-transform: uppercase;
   display: block;
@@ -80,22 +97,24 @@
   text-align: center;
   margin: 0;
   padding: 0;
-  line-height: 0.82;
+  line-height: 0.74;
   user-select: none;
   white-space: nowrap;
   overflow: visible;
+  transform: translateY(4%);
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
 }
 
 /* ─── Revolving badge ────────────────────── */
 .badge {
-  --badge-size: 190px;
+  --badge-size: clamp(170px, 19vw, 230px);
   position: absolute;
-  right: calc(var(--badge-size) / -2);
-  bottom: calc(var(--badge-size) * 0.08);
+  right: calc(var(--badge-size) / -2.4);
+  bottom: calc(var(--badge-size) * 0.05);
   z-index: 20;
   width: var(--badge-size);
   height: var(--badge-size);
-  color: #FFFFFF;
+  color: rgba(255, 255, 255, 0.75);
   pointer-events: none;
   animation: badgeFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
 }
@@ -110,8 +129,13 @@
 
 /* ─── Keyframes ──────────────────────────── */
 @keyframes badgeSpin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes badgeFadeIn {
@@ -119,39 +143,64 @@
     opacity: 0;
     transform: scale(0.7);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
   }
 }
 
-/* ─── Responsive ─────────────────────────── */
+/* ─── Responsive for Mobile Screen ─────────────────── */
 @media (max-width: 768px) {
-  .badge {
-    --badge-size: 148px;
+
+  .hero,
+  .mainWrapper {
+    height: 100dvh;
+    min-height: 100dvh;
   }
+
+  /* On portrait mobile, landscape gym photos need a higher anchor point
+     so equipment (not ceiling) fills the frame */
+  .slideImg {
+    object-position: center 30%;
+  }
+
+  .badge {
+    --badge-size: clamp(115px, 30vw, 155px);
+    right: calc(var(--badge-size) / -2.5);
+    bottom: 0;
+  }
+
   .brandTitle {
-    font-size: clamp(72px, 26vw, 200px);
-    letter-spacing: -0.01em;
+    font-size: clamp(84px, 28vw, 190px);
+    letter-spacing: 0.015em;
+    line-height: 0.75;
+    transform: translateY(5%);
   }
 }
 
 @media (max-width: 480px) {
   .badge {
-    --badge-size: 120px;
+    --badge-size: clamp(90px, 26vw, 120px);
+    right: calc(var(--badge-size) / -2.6);
+    bottom: -2px;
   }
+
   .brandTitle {
-    font-size: clamp(56px, 22vw, 140px);
+    font-size: clamp(62px, 27vw, 125px);
+    line-height: 0.75;
+    transform: translateY(5%);
   }
 }
 
 @media (max-width: 380px) {
   .badge {
-    --badge-size: 90px;
-    right: calc(var(--badge-size) / -3);
+    --badge-size: 85px;
+    right: calc(var(--badge-size) / -2.8);
   }
+
   .brandTitle {
-    font-size: clamp(46px, 20vw, 100px);
+    font-size: clamp(50px, 26vw, 85px);
+    line-height: 0.75;
   }
 }
-

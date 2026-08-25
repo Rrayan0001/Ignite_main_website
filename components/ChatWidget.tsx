@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Flame, RotateCcw, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import { MessageSquare, X, Send, RotateCcw, Sparkles } from 'lucide-react';
 import styles from './ChatWidget.module.css';
 
 interface ChatMessage {
@@ -50,19 +51,41 @@ function renderFormattedContent(text: string) {
       if (sub.match(/<br\s*\/?>/i)) {
         return <br key={`br-${sIdx}`} />;
       }
-      return sub.split(/(\*\*.*?\*\*|https?:\/\/[^\s)]+)/g).map((part, pIdx) => {
-        if (part.startsWith('**') && part.endsWith('**')) {
-          return <strong key={`${sIdx}-${pIdx}`}>{part.slice(2, -2)}</strong>;
-        }
-        if (part.startsWith('http://') || part.startsWith('https://')) {
-          return (
-            <a key={`${sIdx}-${pIdx}`} href={part} target="_blank" rel="noopener noreferrer">
-              {part.includes('wa.me') ? 'WhatsApp' : 'Link'}
-            </a>
-          );
-        }
-        return part;
-      });
+      return sub
+        .split(/(\*\*.*?\*\*|https?:\/\/[^\s)]+|\+91[\s-]?[0-9]{5}[\s-]?[0-9]{5})/g)
+        .map((part, pIdx) => {
+          if (!part) return null;
+          if (part.startsWith('**') && part.endsWith('**')) {
+            return <strong key={`${sIdx}-${pIdx}`}>{part.slice(2, -2)}</strong>;
+          }
+          if (part.startsWith('http://') || part.startsWith('https://')) {
+            const isWa = part.includes('wa.me');
+            return (
+              <a
+                key={`${sIdx}-${pIdx}`}
+                href={part}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.chatLink}
+              >
+                {isWa ? '💬 WhatsApp' : 'Open Link ↗'}
+              </a>
+            );
+          }
+          if (part.startsWith('+91')) {
+            const cleanTel = part.replace(/[^\d+]/g, '');
+            return (
+              <a
+                key={`${sIdx}-${pIdx}`}
+                href={`tel:${cleanTel}`}
+                className={styles.phoneLink}
+              >
+                📞 {part}
+              </a>
+            );
+          }
+          return part;
+        });
     });
   };
 
@@ -188,18 +211,48 @@ export default function ChatWidget() {
   const idCounterRef = useRef(0);
   const nextId = (prefix: string) => `${prefix}-${++idCounterRef.current}`;
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToBottom = (smooth = true) => {
+    messagesEndRef.current?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
   };
 
   useEffect(() => {
     if (isOpen) {
       scrollToBottom();
-      setTimeout(() => inputRef.current?.focus(), 150);
+      // On desktop, auto-focus. On mobile touch, avoid sudden keyboard jump on open
+      if (typeof window !== 'undefined' && window.innerWidth > 768) {
+        setTimeout(() => inputRef.current?.focus(), 150);
+      }
     }
   }, [isOpen, messages, isLoading]);
 
-  // Lock background scroll while chat is open (restore prior state on close)
+  // Dynamic mobile viewport handling (virtual keyboard resize support)
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') return;
+
+    const handleVisualViewport = () => {
+      if (window.visualViewport && window.innerWidth <= 768) {
+        const height = window.visualViewport.height;
+        document.documentElement.style.setProperty('--chat-vh', `${height}px`);
+        scrollToBottom(false);
+      }
+    };
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleVisualViewport);
+      window.visualViewport.addEventListener('scroll', handleVisualViewport);
+      handleVisualViewport();
+    }
+
+    return () => {
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', handleVisualViewport);
+        window.visualViewport.removeEventListener('scroll', handleVisualViewport);
+      }
+      document.documentElement.style.removeProperty('--chat-vh');
+    };
+  }, [isOpen]);
+
+  // Lock background scroll while chat is open
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -288,7 +341,13 @@ export default function ChatWidget() {
           <div className={styles.chatHeader}>
             <div className={styles.headerLeft}>
               <div className={styles.avatarWrap}>
-                <Flame size={20} />
+                <Image
+                  src="/ignite_welcome_logo.png"
+                  alt="IGNITE AI"
+                  width={28}
+                  height={28}
+                  style={{ objectFit: 'contain' }}
+                />
               </div>
               <div className={styles.headerInfo}>
                 <span className={styles.botName}>IGNITE AI ASSISTANT</span>
@@ -329,7 +388,13 @@ export default function ChatWidget() {
                 >
                   {!isUser && (
                     <div className={styles.msgAvatar}>
-                      <Flame size={14} />
+                      <Image
+                        src="/ignite_welcome_logo.png"
+                        alt="Bot"
+                        width={20}
+                        height={20}
+                        style={{ objectFit: 'contain' }}
+                      />
                     </div>
                   )}
                   <div>
@@ -345,7 +410,13 @@ export default function ChatWidget() {
             {isLoading && (
               <div className={`${styles.messageRow} ${styles.botRow}`}>
                 <div className={styles.msgAvatar}>
-                  <Flame size={14} />
+                  <Image
+                    src="/ignite_welcome_logo.png"
+                    alt="Bot"
+                    width={20}
+                    height={20}
+                    style={{ objectFit: 'contain' }}
+                  />
                 </div>
                 <div className={styles.typingWrap}>
                   <span className={styles.typingDot} />

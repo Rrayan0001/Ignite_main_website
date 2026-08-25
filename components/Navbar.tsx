@@ -69,10 +69,11 @@ export default function Navbar() {
         >
           <div className={styles.logoImgWrap}>
             <Image
-              src="/ignite_fitness_logo.png"
+              src="/ignite_welcome_logo.png"
               alt="IGNITE FITNESS Logo"
-              width={48}
-              height={48}
+              width={70}
+              height={44}
+              style={{ width: 'auto', height: '44px', objectFit: 'contain' }}
               className={styles.logoImg}
               priority
             />

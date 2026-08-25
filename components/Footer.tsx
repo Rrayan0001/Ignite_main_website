@@ -73,11 +73,11 @@ export default function Footer() {
           <div className={styles.brand} data-aos="fade-up">
             <Link href="/" className={styles.logo} aria-label="IGNITE FITNESS">
               <Image
-              src="/ignite_fitness_logo.png"
+                src="/ignite_welcome_logo.png"
                 alt="IGNITE FITNESS"
-                width={40}
-                height={40}
-                style={{ objectFit: 'contain' }}
+                width={54}
+                height={36}
+                style={{ objectFit: 'contain', width: 'auto', height: '36px', marginRight: '8px' }}
               />
               <span className={styles.logoGiga}>IGNITE</span>
               <span className={styles.logoFit}>FITNESS</span>

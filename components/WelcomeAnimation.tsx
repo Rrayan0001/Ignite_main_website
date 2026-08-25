@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { lenisRef } from '@/lib/lenisInstance';
 import styles from './WelcomeAnimation.module.css';
 
-const BRAND = 'IGNITE FITNESS'.split('');
+const BRAND = 'IGNITE'.split('');
 
 function unlockScroll() {
   document.body.style.overflow = '';
@@ -90,10 +90,10 @@ export default function WelcomeAnimation() {
           <div className={`${styles.logoGlowRing} ${ignited ? styles.logoGlowRingOn : ''}`} />
           <div className={styles.logoSlam}>
             <Image
-              src="/welcome_logo.png"
-              alt="IGNITE FITNESS"
-              width={180}
-              height={120}
+              src="/ignite_welcome_logo.png"
+              alt="IGNITE"
+              width={240}
+              height={160}
               priority
               className={styles.logoImg}
             />
