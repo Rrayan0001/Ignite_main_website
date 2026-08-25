@@ -236,7 +236,7 @@
   justify-content: center;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
   .links {
     display: none !important;
   }
@@ -246,5 +246,36 @@
   .mobileMenu {
     display: block;
   }
+  .cta {
+    display: none;
+  }
 }
 
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .logoGiga {
+    font-size: 17px;
+  }
+
+  .logoFit {
+    font-size: 12px;
+  }
+
+  .logoImgWrap {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mobileLink {
+    padding: 14px 0;
+    font-size: 15px;
+  }
+
+  .mobileCta {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+}

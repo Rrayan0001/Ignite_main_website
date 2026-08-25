@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 /* ============================================
-   DESIGN TOKENS — DARK GREY & TOMATO RED
+   DESIGN TOKENS — DARK GREY & CHERRY RED
    ============================================ */
 :root {
   --bg-primary: #0F0F11;        /* Deep Obsidian Charcoal */
@@ -9,12 +9,19 @@
   --bg-card: #1E1E22;           /* Elevated Card Grey */
   --bg-card-hover: #26262B;     /* Interactive Hover Grey */
 
-  /* Tomato Red Accent System */
-  --accent-tomato: #FF3B30;       /* Neon Tomato Red */
-  --accent-tomato-hover: #E02E24; /* Deep Tomato Red */
-  --accent-tomato-light: #FF6961; /* Soft Tomato Highlight */
-  --accent-tomato-dim: rgba(255, 59, 48, 0.15);
-  --accent-tomato-glow: rgba(255, 59, 48, 0.45);
+  /* Cherry Red Accent System */
+  --accent-cherry: #D2042D;       /* Classic Rich Cherry Red */
+  --accent-cherry-hover: #B80327; /* Deep Cherry Red */
+  --accent-cherry-light: #E83355; /* Soft Cherry Red Highlight */
+  --accent-cherry-dim: rgba(210, 4, 45, 0.15);
+  --accent-cherry-glow: rgba(210, 4, 45, 0.45);
+
+  /* Theme tokens & backwards-compatible aliases */
+  --accent-tomato: #D2042D;
+  --accent-tomato-hover: #B80327;
+  --accent-tomato-light: #E83355;
+  --accent-tomato-dim: rgba(210, 4, 45, 0.15);
+  --accent-tomato-glow: rgba(210, 4, 45, 0.45);
 
   --text-primary: #FFFFFF;
   --text-secondary: #E1E1E6;     /* High-contrast light grey */
@@ -334,9 +341,79 @@ p {
     padding: 48px 0;
   }
 
+  .container {
+    padding: 0 16px;
+  }
+
   .btn {
     padding: 14px 20px;
     font-size: 13px;
+  }
+
+  .display-xl {
+    font-size: clamp(36px, 14vw, 72px);
+  }
+
+  .display-lg {
+    font-size: clamp(28px, 10vw, 52px);
+  }
+
+  .display-md {
+    font-size: clamp(24px, 8vw, 40px);
+  }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+
+  .body-lg {
+    font-size: 15px;
+  }
+
+  .neon-line, .gold-line {
+    width: 48px;
+    margin-bottom: 16px;
+  }
+}
+
+/* Extra small mobile (SE, small Android) */
+@media (max-width: 380px) {
+  :root {
+    --section-pad: 36px;
+  }
+
+  .section {
+    padding: 36px 0;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .btn {
+    padding: 12px 16px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .display-xl {
+    font-size: clamp(30px, 16vw, 56px);
+  }
+
+  .display-lg {
+    font-size: clamp(24px, 12vw, 40px);
+  }
+
+  .display-md {
+    font-size: clamp(22px, 10vw, 32px);
+  }
+}
+
+/* Safe area insets for notched phones */
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
@@ -355,6 +432,17 @@ p {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-tomato);
+}
+
+/* Hide scrollbar on mobile for cleaner look */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 0;
+    display: none;
+  }
+  html {
+    scrollbar-width: none;
+  }
 }
 
 ::selection {
@@ -399,3 +487,4 @@ p {
     scroll-behavior: auto !important;
   }
 }
+

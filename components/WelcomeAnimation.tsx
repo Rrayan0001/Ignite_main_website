@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { lenisRef } from '@/lib/lenisInstance';
 import styles from './WelcomeAnimation.module.css';
 
-const BRAND = 'IGNITE'.split('');
+const BRAND = 'IGNITE FITNESS'.split('');
 
 function unlockScroll() {
   document.body.style.overflow = '';
@@ -105,9 +105,9 @@ export default function WelcomeAnimation() {
             <span
               key={i}
               className={`${styles.logoChar} ${ch === ' ' ? styles.space : ''}`}
-              style={{ animationDelay: `${1.0 + i * 0.045}s` }}
+              style={{ animationDelay: `${1.0 + i * 0.035}s` }}
             >
-              {ch}
+              {ch === ' ' ? '\u00A0' : ch}
             </span>
           ))}
         </div>

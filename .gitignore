@@ -10,28 +10,35 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# testing & coverage
 /coverage
 
-# next.js
+# next.js build output
 /.next/
 /out/
-
-# production
 /build
 
-# misc
+# misc & OS
 .DS_Store
 *.pem
+Thumbs.db
 
-# debug
+# debug & logs
+*.log
+*.log*
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# environment variables & secret keys
+.env
 .env*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +46,35 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# client notes, documentation & sensitive markdown files
+*.md
+!README.md
+AUDIT_REPORT.md
+ignite_fitness_gym.md
+SMOOTH_SCROLL_PROMPT.md
+CLAUDE.md
+AGENTS.md
+*update*
+*updates*
+*.prompt
+*.bak
+*.backup
+*.temp
+*.tmp
+
+# client documents, PDFs & office files
+*.pdf
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.csv
+*.ppt
+*.pptx
+"gym updates.docx"
+"ABOUT US - Webiste.pdf"
+
+# raw source images (served as processed JPGs from public/prime-gallery)
+/images_gym/
+

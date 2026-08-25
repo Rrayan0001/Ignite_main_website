@@ -14,7 +14,7 @@ const programs = [
     duration: 'Customized',
     schedule: 'Mon – Sat',
     Icon: UserCheck,
-    color: '#FF3B30',
+    color: '#D2042D',
     desc: 'Dedicated certified coaching focused on posture, biomechanics, progressive overload, and goal achievement.',
   },
   {
@@ -25,7 +25,7 @@ const programs = [
     duration: '60 min',
     schedule: 'Daily',
     Icon: Zap,
-    color: '#FF6961',
+    color: '#E83355',
     desc: 'Tailored cardio + nutrition programs engineered for fat loss, metabolic conditioning, and physique renewal.',
   },
   {
@@ -36,7 +36,7 @@ const programs = [
     duration: '75 min',
     schedule: 'Mon – Sat',
     Icon: Dumbbell,
-    color: '#FF3B30',
+    color: '#D2042D',
     desc: 'Structured hypertrophy programs targeting maximum muscle gain, powerlifter strength, and muscle density.',
   },
   {
@@ -47,7 +47,7 @@ const programs = [
     duration: '45 min',
     schedule: 'Mon, Wed, Fri',
     Icon: Flame,
-    color: '#FF8080',
+    color: '#F06292',
     desc: 'High-intensity arena conditioning with battle ropes, kettlebells, slam balls, and TRX for cardiovascular stamina.',
   },
   {
@@ -58,15 +58,15 @@ const programs = [
     duration: 'Consultation',
     schedule: 'Flexible',
     Icon: Utensils,
-    color: '#FFA384',
+    color: '#FF8DA1',
     desc: 'Customized meal plans aligned with training schedules to fuel muscle growth and accelerate recovery.',
   },
 ];
 
 const intensityColors: Record<string, string> = {
-  'Medium': '#FFA384',
-  'High': '#FF6961',
-  'Very High': '#FF3B30',
+  'Medium': '#FF8DA1',
+  'High': '#E83355',
+  'Very High': '#D2042D',
 };
 
 export default function ClassesSection() {

@@ -1,10 +1,11 @@
 import GallerySection from '@/components/GallerySection';
+import PrimeGalleryGrid from '@/components/PrimeGalleryGrid';
 import type { Metadata } from 'next';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Gym & Ignite Cafe Gallery — IGNITE FITNESS Dharwad',
-  description: 'View photos of Ignite Fitness Gym Dharwad workout zones, heavy dumbbells, CrossFit arena, and Ignite Cafe.',
+  description: 'View photos of Ignite Fitness Gym Dharwad workout zones, heavy dumbbells, CrossFit arena, Ignite Prime, and Ignite Cafe.',
 };
 
 export default function GalleryPage() {
@@ -24,6 +25,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
+      <PrimeGalleryGrid />
       <GallerySection />
     </main>
   );

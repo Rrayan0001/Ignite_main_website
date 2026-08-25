@@ -191,3 +191,40 @@
   from { transform: scale(0.95); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .modal {
+    padding: 24px 18px;
+    border-radius: 10px;
+    max-height: 85vh;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .actionCardWhatsapp,
+  .actionCardCall {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .actionIconWrap,
+  .actionIconWrapCall {
+    width: 38px;
+    height: 38px;
+  }
+
+  .actionTitle {
+    font-size: 17px;
+  }
+
+  .actionSub {
+    font-size: 12px;
+  }
+}
+

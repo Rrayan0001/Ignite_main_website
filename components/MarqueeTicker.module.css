@@ -41,16 +41,16 @@
 }
 
 .highlightText {
-  color: #FF3B30;
+  color: var(--accent-cherry, #D2042D);
   font-weight: 800;
-  text-shadow: 0 0 16px rgba(255, 59, 48, 0.85);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FF3B30 100%);
+  text-shadow: 0 0 16px rgba(210, 4, 45, 0.85);
+  background: linear-gradient(180deg, #FFFFFF 0%, #D2042D 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .tickerIcon {
-  filter: drop-shadow(0 0 8px rgba(255, 59, 48, 0.9));
+  filter: drop-shadow(0 0 8px rgba(210, 4, 45, 0.9));
   flex-shrink: 0;
   animation: flamePulse 1.8s ease-in-out infinite alternate;
 }

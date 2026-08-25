@@ -115,7 +115,7 @@ const faqs = [
   },
   {
     q: 'What are the contact numbers for Ignite Prime (Gandhinagar)?',
-    a: 'You can reach Ignite Prime desk directly at 9538985140 or 7676502365.',
+    a: 'You can reach Ignite Prime desk directly at +91 76765 02365 or via WhatsApp at +91 81979 17330.',
   },
   {
     q: 'Are personal trainers certified?',

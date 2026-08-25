@@ -6,9 +6,10 @@ export const PHONE_RAW = '+918197917330';
 export const PHONE_TEL = 'tel:+918197917330';
 
 // Ignite Prime Direct Contacts
-export const PRIME_PHONE_1 = '9538985140';
-export const PRIME_PHONE_2 = '7676502365';
-export const PRIME_CONTACTS_DISPLAY = '9538985140, 7676502365';
+export const PRIME_PHONE_1 = '+91 76765 02365';
+export const PRIME_PHONE_RAW = '+917676502365';
+export const PRIME_PHONE_TEL = 'tel:+917676502365';
+export const PRIME_CONTACTS_DISPLAY = '+91 76765 02365';
 
 export const WHATSAPP_LINK = 'https://wa.me/918197917330';
 export const INSTAGRAM_LINK = 'https://instagram.com/theignitefitnessdharwad';

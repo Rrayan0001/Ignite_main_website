@@ -5,6 +5,7 @@ import AosProvider from "@/components/AosProvider";
 import ScrollManager from "@/components/ScrollManager";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ChatWidget from "@/components/ChatWidget";
 import "aos/dist/aos.css";
 import "./globals.css";
 
@@ -40,6 +41,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+      </head>
       <body suppressHydrationWarning>
         <WelcomeAnimationWrapper />
         <LenisProvider>
@@ -47,8 +51,10 @@ export default function RootLayout({
           <ScrollManager />
           <AosProvider>{children}</AosProvider>
           <Footer />
+          <ChatWidget />
         </LenisProvider>
       </body>
     </html>
   );
 }
+

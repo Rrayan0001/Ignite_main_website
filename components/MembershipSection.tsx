@@ -107,7 +107,7 @@ export default function MembershipSection() {
             YOUR <span style={{ color: 'var(--accent-tomato)' }}>MEMBERSHIP</span>.
           </h2>
           <p className="body-lg" style={{ maxWidth: 560 }} data-aos="fade-up" data-aos-delay="300">
-            Choose the membership tier that fits your goals. Visit us at Malmaddi or Gandhi Nagar, Dharwad or call 9538985140 / 7676502365.
+            Choose the membership tier that fits your goals. Visit us at Malmaddi or Gandhi Nagar, Dharwad or call +91 81979 17330 / +91 76765 02365.
           </p>
         </div>
 

@@ -140,4 +140,18 @@
   .badge {
     --badge-size: 120px;
   }
+  .brandTitle {
+    font-size: clamp(56px, 22vw, 140px);
+  }
 }
+
+@media (max-width: 380px) {
+  .badge {
+    --badge-size: 90px;
+    right: calc(var(--badge-size) / -3);
+  }
+  .brandTitle {
+    font-size: clamp(46px, 20vw, 100px);
+  }
+}
+
