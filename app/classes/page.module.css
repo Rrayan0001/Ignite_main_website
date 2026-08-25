@@ -51,6 +51,10 @@
 
 .accent { color: var(--accent-tomato); }
 
+.scheduleHeader {
+  margin-bottom: 48px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

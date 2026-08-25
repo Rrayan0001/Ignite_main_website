@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { lenisRef } from '@/lib/lenisInstance';
 import styles from './Navbar.module.css';
 
 const navLinks = [
@@ -27,17 +28,45 @@ export default function Navbar() {
 
   const isActive = (href: string) => pathname === href;
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setMenuOpen(false);
+    if (pathname === '/') {
+      e.preventDefault();
+      const lenis = lenisRef.current;
+      if (lenis) {
+        lenis.scrollTo(0, { duration: 1.2 });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Close the mobile menu with Escape key
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   return (
     <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`} id="navbar">
       <div className={styles.container}>
         {/* Logo */}
-        <Link href="/" className={styles.logo} aria-label="IGNITE FITNESS Home">
+        <Link
+          href="/"
+          className={styles.logo}
+          aria-label="IGNITE FITNESS Home"
+          onClick={handleLogoClick}
+        >
           <div className={styles.logoImgWrap}>
             <Image
               src="/ignite_fitness_logo.png"
@@ -80,13 +109,14 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           {menuOpen ? <X size={26} color="var(--accent-tomato)" /> : <Menu size={26} color="#FFFFFF" />}
         </button>
       </div>
 
       {/* Mobile Menu Drawer */}
-      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileOpen : ''}`}>
+      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileOpen : ''}`} id="mobile-menu">
         <ul className={styles.mobileLinks}>
           {navLinks.map((link) => (
             <li key={link.href}>

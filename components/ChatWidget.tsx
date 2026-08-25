@@ -185,6 +185,8 @@ export default function ChatWidget() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const idCounterRef = useRef(0);
+  const nextId = (prefix: string) => `${prefix}-${++idCounterRef.current}`;
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -193,20 +195,17 @@ export default function ChatWidget() {
   useEffect(() => {
     if (isOpen) {
       scrollToBottom();
-      setHasUnread(false);
       setTimeout(() => inputRef.current?.focus(), 150);
     }
   }, [isOpen, messages, isLoading]);
 
-  // Lock background scroll when chat is open
+  // Lock background scroll while chat is open (restore prior state on close)
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
     };
   }, [isOpen]);
 
@@ -215,7 +214,7 @@ export default function ChatWidget() {
     if (!messageContent || isLoading) return;
 
     const userMessage: ChatMessage = {
-      id: `user-${Date.now()}`,
+      id: nextId('user'),
       role: 'user',
       content: messageContent,
       timestamp: formatTime(),
@@ -244,7 +243,7 @@ export default function ChatWidget() {
         setMessages((prev) => [
           ...prev,
           {
-            id: `bot-${Date.now()}`,
+            id: nextId('bot'),
             role: 'assistant',
             content: `⚠️ ${data.error}`,
             timestamp: formatTime(),
@@ -254,7 +253,7 @@ export default function ChatWidget() {
         setMessages((prev) => [
           ...prev,
           {
-            id: `bot-${Date.now()}`,
+            id: nextId('bot'),
             role: 'assistant',
             content: data.content || "I couldn't get a response. Please try again.",
             timestamp: formatTime(),
@@ -265,7 +264,7 @@ export default function ChatWidget() {
       setMessages((prev) => [
         ...prev,
         {
-          id: `bot-${Date.now()}`,
+          id: nextId('bot'),
           role: 'assistant',
           content:
             "⚠️ Network connection issue. Please check your connection or contact our team directly at **+91 81979 17330**.",
@@ -320,7 +319,7 @@ export default function ChatWidget() {
           </div>
 
           {/* Messages Area */}
-          <div className={styles.messagesArea}>
+          <div className={styles.messagesArea} aria-live="polite">
             {messages.map((msg) => {
               const isUser = msg.role === 'user';
               return (
@@ -405,7 +404,10 @@ export default function ChatWidget() {
       {/* Floating Launcher Button */}
       <button
         className={`${styles.launcher} ${isOpen ? styles.launcherActive : ''}`}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          setIsOpen(!isOpen);
+          if (!isOpen) setHasUnread(false);
+        }}
         aria-label={isOpen ? 'Close chat' : 'Open Ignite Fitness AI chat'}
         aria-expanded={isOpen}
       >

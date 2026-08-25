@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { X, Flame, Phone, MapPin, ExternalLink } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/Icons';
 import { PHONE_NUMBER, PHONE_TEL, WHATSAPP_LINK } from '@/lib/constants';
@@ -17,6 +18,24 @@ export default function AdmissionModal({
   onClose,
   defaultBranch = 'Branch 1: IGNITE FITNESS',
 }: AdmissionModalProps) {
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  // Esc to close, focus the dialog, and lock background scroll while open
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const branchText = defaultBranch.includes('Prime') || defaultBranch.includes('Gandhi') ? 'Gandhi Nagar' : 'Malmaddi';
@@ -26,8 +45,8 @@ export default function AdmissionModal({
 
   return (
     <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <button className={styles.closeBtn} onClick={onClose} aria-label="Close modal">
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Admission enquiry">
+        <button ref={closeBtnRef} className={styles.closeBtn} onClick={onClose} aria-label="Close modal">
           <X size={20} />
         </button>
 
@@ -61,7 +80,7 @@ export default function AdmissionModal({
           </a>
 
           {/* Direct Call CTA */}
-          <a href={`tel:${PHONE_TEL}`} className={styles.actionCardCall}>
+          <a href={PHONE_TEL} className={styles.actionCardCall}>
             <div className={styles.actionIconWrapCall}>
               <Phone size={22} />
             </div>

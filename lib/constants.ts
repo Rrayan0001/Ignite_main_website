@@ -10,6 +10,7 @@ export const PRIME_PHONE_1 = '+91 76765 02365';
 export const PRIME_PHONE_RAW = '+917676502365';
 export const PRIME_PHONE_TEL = 'tel:+917676502365';
 export const PRIME_CONTACTS_DISPLAY = '+91 76765 02365';
+export const PRIME_WHATSAPP_LINK = 'https://wa.me/917676502365';
 
 export const WHATSAPP_LINK = 'https://wa.me/918197917330';
 export const INSTAGRAM_LINK = 'https://instagram.com/theignitefitnessdharwad';

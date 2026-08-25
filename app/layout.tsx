@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Big_Shoulders, Inter } from "next/font/google";
 import WelcomeAnimationWrapper from "@/components/WelcomeAnimationWrapper";
 import LenisProvider from "@/components/LenisProvider";
 import AosProvider from "@/components/AosProvider";
@@ -8,6 +9,21 @@ import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 import "aos/dist/aos.css";
 import "./globals.css";
+
+// Self-hosted via next/font — exposed as CSS variables consumed by globals.css
+const displayFont = Big_Shoulders({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  variable: "--font-big-shoulders",
+  display: "swap",
+});
+
+const bodyFont = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://theignitefitness.com'),
@@ -34,16 +50,20 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
-      </head>
+    <html lang="en" suppressHydrationWarning className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body suppressHydrationWarning>
         <WelcomeAnimationWrapper />
         <LenisProvider>
@@ -57,4 +77,3 @@ export default function RootLayout({
     </html>
   );
 }
-

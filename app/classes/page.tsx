@@ -26,7 +26,7 @@ const programsList = [
     title: 'Hypertrophy & Muscle Building',
     tag: 'Strength & Mass',
     icon: '💪',
-    desc: 'Structured hypertrophy protocols using heavy dumbbells (up to 60+kg), Olympic platforms, power cages, and Smith machines.',
+    desc: 'Structured hypertrophy protocols using heavy dumbbells (up to 50kg), Olympic platforms, power cages, and Smith machines.',
     highlights: ['Progressive overload tracking', 'Compound lifting focus', 'Hypertrophy volume programming', 'Muscle recovery nutrition'],
   },
   {

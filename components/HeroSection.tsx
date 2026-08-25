@@ -33,6 +33,7 @@ export default function HeroSection() {
               alt={img.alt}
               fill
               priority={index === 0}
+              loading={index === 0 ? undefined : 'eager'}
               style={{ objectFit: 'cover', objectPosition: 'center' }}
             />
           </div>

@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { MapPin, Phone, Clock, ArrowLeft, Flame, Coffee, ShieldCheck, Users, Dumbbell } from 'lucide-react';
+import { MapPin, Phone, Clock, ArrowLeft, Flame, Coffee, ShieldCheck, Users } from 'lucide-react';
 import {
   BRANCH_2_ADDRESS,
   BRANCH_2_MAP_EMBED,
   PRIME_CONTACTS_DISPLAY,
-  PRIME_PHONE_1,
+  PRIME_PHONE_TEL,
+  PRIME_WHATSAPP_LINK,
   PRIME_OPERATING_HOURS_WEEKDAY,
   PRIME_OPERATING_HOURS_SUNDAY,
   CAFE_HOURS,
@@ -60,7 +61,7 @@ export default function GandhinagarBranchPage() {
                   <Phone size={20} color="var(--accent-tomato)" />
                   <h3 className={styles.infoCardTitle}>DESK CONTACT</h3>
                 </div>
-                <a href={`tel:${PRIME_PHONE_1}`} className={styles.phoneLink}>{PRIME_CONTACTS_DISPLAY}</a>
+                <a href={PRIME_PHONE_TEL} className={styles.phoneLink}>{PRIME_CONTACTS_DISPLAY}</a>
               </div>
 
               {/* Hours */}
@@ -212,14 +213,14 @@ export default function GandhinagarBranchPage() {
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <a
-                href={`https://wa.me/91${PRIME_PHONE_1}?text=Hi%20Ignite%20Prime%20Dharwad%2C%20I%20want%20to%20enquire%20about%20membership.`}
+                href={`${PRIME_WHATSAPP_LINK}?text=Hi%20Ignite%20Prime%20Dharwad%2C%20I%20want%20to%20enquire%20about%20membership.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
               >
                 <span>Chat on WhatsApp</span>
               </a>
-              <a href={`tel:${PRIME_PHONE_1}`} className="btn btn-outline">
+              <a href={PRIME_PHONE_TEL} className="btn btn-outline">
                 <span>Call {PRIME_CONTACTS_DISPLAY}</span>
               </a>
             </div>

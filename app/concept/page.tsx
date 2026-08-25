@@ -15,7 +15,7 @@ const pillars = [
   {
     num: '02',
     title: 'Heavy Iron & Hypertrophy',
-    desc: 'Equipped with heavy dumbbells (2.5kg to 60+kg), Olympic lifting platforms, Smith machines, and power cages engineered for serious muscle hypertrophy and strength gains.',
+    desc: 'Equipped with heavy dumbbells (2.5kg to 50kg), Olympic lifting platforms, Smith machines, and power cages engineered for serious muscle hypertrophy and strength gains.',
   },
   {
     num: '03',
@@ -97,11 +97,11 @@ export default function ConceptPage() {
         <div className="container">
           <div className={styles.numbersGrid}>
 {[
-               { num: '2', label: 'Dharwad Branches' },
+               { num: '3', label: 'Dharwad Branches' },
                { num: '1000+', label: 'Active Members' },
                { num: '4.9★', label: 'Average Rating' },
                { num: '15+', label: 'Certified Trainers' },
-               { num: '60kg+', label: 'Dumbbell Range' },
+               { num: '50kg', label: 'Dumbbell Range' },
                { num: '100%', label: 'Dedicated Focus' },
              ].map((s, i) => (
               <div key={s.label} className={styles.numberCard} data-aos="zoom-in" data-aos-delay={i * 80}>

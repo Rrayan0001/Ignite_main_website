@@ -192,7 +192,7 @@ export default function AboutPage() {
               JOIN US <span className={styles.accent}>TODAY!</span>
             </h2>
             <p className={styles.ctaText}>
-              No matter your age or fitness level, there's a place for you at IGNITE FITNESS. Come in for a tour or try a day pass for just ₹250. We'd love to meet you.
+              No matter your age or fitness level, there&apos;s a place for you at IGNITE FITNESS. Come in for a tour or try a day pass for just ₹250. We&apos;d love to meet you.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/branches" className="btn btn-primary" id="about-join-btn">

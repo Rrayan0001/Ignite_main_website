@@ -31,8 +31,8 @@ const footerLinks = {
   Support: [
     { label: 'Contact Us', href: '/contact' },
     { label: 'FAQ & Pricing', href: '/membership' },
-    { label: 'Malmaddi Branch', href: '/branches' },
-    { label: 'Gandhi Nagar Branch', href: '/branches' },
+    { label: 'Malmaddi Branch', href: '/branches/malmaddi' },
+    { label: 'Gandhi Nagar Branch', href: '/branches/gandhinagar' },
     { label: 'Privacy Policy', href: '/privacy' },
   ],
 };

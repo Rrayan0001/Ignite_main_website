@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 /* ============================================
    DESIGN TOKENS — DARK GREY & CHERRY RED
    ============================================ */
@@ -23,6 +21,10 @@
   --accent-tomato-dim: rgba(210, 4, 45, 0.15);
   --accent-tomato-glow: rgba(210, 4, 45, 0.45);
 
+  /* Gold accent (Ignite Elite / premium highlights) */
+  --accent-gold: #FFD700;
+  --accent-gold-dim: rgba(255, 215, 0, 0.15);
+
   --text-primary: #FFFFFF;
   --text-secondary: #E1E1E6;     /* High-contrast light grey */
   --text-muted: #9A9AB0;         /* Mid grey for captions */
@@ -30,8 +32,9 @@
   --border-subtle: rgba(255, 255, 255, 0.1);
   --border-card: rgba(255, 255, 255, 0.08);
 
-  --font-display: 'Big Shoulders Display', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  /* Font tokens — resolved from next/font variables set on <html> (see app/layout.tsx) */
+  --font-display: var(--font-big-shoulders), 'Big Shoulders Display', sans-serif;
+  --font-body: var(--font-inter), 'Inter', sans-serif;
 
   --nav-height: 80px;
   --section-pad: clamp(60px, 8vw, 120px);
@@ -162,6 +165,11 @@ p {
   line-height: 1.7;
   color: var(--text-secondary);
   text-align: left;
+}
+
+.body-md {
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.65;
 }
 
 /* ============================================

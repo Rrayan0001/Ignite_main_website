@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight, Flame } from 'lucide-react';
 import styles from './PrimeGalleryGrid.module.css';
@@ -32,6 +32,26 @@ export default function PrimeGalleryGrid() {
     setLightboxIndex(i => (i !== null ? (i + 1) % ALL_IMAGES.length : null)), []);
   const goPrev = useCallback(() =>
     setLightboxIndex(i => (i !== null ? (i - 1 + ALL_IMAGES.length) % ALL_IMAGES.length : null)), []);
+
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  // Lightbox: keyboard nav + background scroll lock
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') goNext();
+      else if (e.key === 'ArrowLeft') goPrev();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [lightboxIndex, closeLightbox, goNext, goPrev]);
 
   return (
     <section className={styles.section} id="prime-gallery-full">
@@ -86,7 +106,7 @@ export default function PrimeGalleryGrid() {
           aria-label="Image lightbox"
         >
           <div className={styles.lightboxInner} onClick={(e) => e.stopPropagation()}>
-            <button className={styles.closeBtn} onClick={closeLightbox} aria-label="Close lightbox">
+            <button ref={closeBtnRef} className={styles.closeBtn} onClick={closeLightbox} aria-label="Close lightbox">
               <X size={24} />
             </button>
 

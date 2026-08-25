@@ -5,7 +5,7 @@ import {
   PHONE_NUMBER,
   PHONE_TEL,
   PRIME_CONTACTS_DISPLAY,
-  PRIME_PHONE_1,
+  PRIME_PHONE_TEL,
   WHATSAPP_LINK,
   BRANCH_1_ADDRESS,
   BRANCH_2_ADDRESS,
@@ -81,7 +81,7 @@ export default function ContactPage() {
                     <h3 className={styles.cardTitle}>Hours of Operation</h3>
                     <p className={styles.cardText}>Mon – Sat: 6:00 AM – 11:00 PM (Both Branches)</p>
                     <p className={styles.cardText} style={{ marginTop: 2, color: 'var(--accent-tomato)', fontWeight: 600 }}>
-                      Ignite Prime Sunday: 7:00 AM – 11:00 AM
+                      Ignite Prime {PRIME_OPERATING_HOURS_SUNDAY}
                     </p>
                   </div>
                 </div>
@@ -114,11 +114,11 @@ export default function ContactPage() {
                   </a>
 
                   {/* Direct Call - Ignite Prime */}
-                  <a href={`tel:${PRIME_PHONE_1}`} className={styles.actionBtnCall}>
+                  <a href={PRIME_PHONE_TEL} className={styles.actionBtnCall}>
                     <Phone size={24} />
                     <div>
-                      <span className={styles.actionTitle}>Call Ignite Prime ({PRIME_PHONE_1})</span>
-                      <span className={styles.actionSub}>Gandhi Nagar Desk ({PRIME_CONTACTS_DISPLAY})</span>
+                      <span className={styles.actionTitle}>Call Ignite Prime ({PRIME_CONTACTS_DISPLAY})</span>
+                      <span className={styles.actionSub}>Gandhi Nagar Desk</span>
                     </div>
                     <ExternalLink size={18} />
                   </a>

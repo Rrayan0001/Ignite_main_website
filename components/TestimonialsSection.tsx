@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Quote, Star } from 'lucide-react';
 import styles from './TestimonialsSection.module.css';
 
@@ -41,13 +41,27 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   const [active, setActive] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
+  const startAutoplay = () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
       setActive((prev) => (prev + 1) % testimonials.length);
     }, 5000);
-    return () => clearInterval(interval);
+  };
+
+  useEffect(() => {
+    startAutoplay();
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
   }, []);
+
+  // Manual selection resets the autoplay clock so the slide doesn't jump right after a click
+  const select = (i: number) => {
+    setActive(i);
+    startAutoplay();
+  };
 
   const t = testimonials[active];
 
@@ -92,7 +106,7 @@ export default function TestimonialsSection() {
               <button
                 key={i}
                 className={`${styles.dot} ${i === active ? styles.dotActive : ''}`}
-                onClick={() => setActive(i)}
+                onClick={() => select(i)}
                 aria-label={`Testimonial ${i + 1}`}
                 id={`testimonial-dot-${i}`}
               />
@@ -106,7 +120,7 @@ export default function TestimonialsSection() {
             <button
               key={t.id}
               className={`${styles.thumb} ${i === active ? styles.thumbActive : ''}`}
-              onClick={() => setActive(i)}
+              onClick={() => select(i)}
               id={`testimonial-thumb-${i}`}
             >
               <div className={styles.thumbAvatar}>{t.avatar}</div>

@@ -181,7 +181,7 @@
 .mobileMenu {
   display: none;
   position: fixed;
-  top: 64px;
+  top: var(--nav-height);
   left: 0;
   right: 0;
   background: rgba(15, 15, 17, 0.98);

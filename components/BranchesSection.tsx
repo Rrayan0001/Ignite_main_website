@@ -13,7 +13,7 @@ import {
   PHONE_NUMBER,
   PHONE_TEL,
   PRIME_CONTACTS_DISPLAY,
-  PRIME_PHONE_1,
+  PRIME_PHONE_TEL,
 } from '@/lib/constants';
 import styles from './BranchesSection.module.css';
 
@@ -141,7 +141,7 @@ export default function BranchesSection({ showTitle = true }: BranchesSectionPro
 
               <div className={styles.infoLine}>
                 <Phone size={18} className={styles.infoIcon} />
-                <a href={`tel:${PRIME_PHONE_1}`} className={styles.phoneLink}>{PRIME_CONTACTS_DISPLAY}</a>
+                <a href={PRIME_PHONE_TEL} className={styles.phoneLink}>{PRIME_CONTACTS_DISPLAY}</a>
               </div>
 
               {/* Ignite Cafe Spotlight Banner */}
