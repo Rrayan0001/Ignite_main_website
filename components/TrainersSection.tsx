@@ -2,33 +2,67 @@ import Image from 'next/image';
 import { Award, ShieldCheck } from 'lucide-react';
 import styles from './TrainersSection.module.css';
 
-const trainers = [
+type Trainer = {
+  id: string;
+  name: string;
+  role: string;
+  branch: string;
+  exp: string;
+  spec: string[];
+  img: string;
+  pos?: string;
+};
+
+const trainers: Trainer[] = [
   {
-    id: 't-1',
-    name: 'Coach Vikram Patil',
-    role: 'Head Biomechanics Coach',
-    branch: 'Malmaddi & Gandhi Nagar',
-    exp: '8+ Years Exp',
-    spec: ['Biomechanics', 'Posture Correction', 'Heavy Strength'],
-    img: '/trainer-vikram.png',
+    id: 't-4',
+    name: 'Coach Sagar Mangale',
+    role: 'Certified Personal Trainer',
+    branch: 'Ignite Fitness',
+    exp: 'Certified Coach',
+    spec: ['Strength Training', 'Form Correction', 'Fat Loss'],
+    img: '/trainer-sagar.jpg',
+    pos: 'center 30%',
   },
   {
-    id: 't-2',
-    name: 'Coach Sneha Kulkarni',
-    role: 'CrossFit & HIIT Lead',
-    branch: 'Ignite Prime (Gandhi Nagar)',
-    exp: '6+ Years Exp',
-    spec: ['CrossFit Arena', 'Fat Loss', 'Metabolic Conditioning'],
-    img: '/trainer-sneha.png',
+    id: 't-5',
+    name: 'Coach Shivaraj B',
+    role: 'Certified Personal Trainer',
+    branch: 'Ignite Fitness',
+    exp: 'Certified Coach',
+    spec: ['Strength Training', 'Form Correction', 'Fat Loss'],
+    img: '/trainer-shivaraj.jpg',
+    pos: 'center 30%',
   },
   {
-    id: 't-3',
-    name: 'Coach Aniket Joshi',
-    role: 'Hypertrophy Specialist',
-    branch: 'Malmaddi Branch',
-    exp: '7+ Years Exp',
-    spec: ['Muscle Hypertrophy', 'Powerlifting', 'Diet Coaching'],
-    img: '/trainer-aniket.png',
+    id: 't-6',
+    name: 'Coach Darshan Tabagond',
+    role: 'Certified Personal Trainer',
+    branch: 'Ignite Fitness',
+    exp: 'Certified Coach',
+    spec: ['Strength Training', 'Form Correction', 'Fat Loss'],
+    img: '/trainer-darshan.jpg',
+    pos: 'center 30%',
+  },
+  {
+    id: 't-7',
+    name: 'Coach Aishwarya K',
+    role: 'Certified Personal Trainer',
+    branch: 'Ignite Fitness',
+    exp: 'Certified Coach',
+    spec: ['Strength Training', 'Form Correction', 'Fat Loss'],
+    img: '/trainer-aishwarya.jpg',
+    pos: 'center 30%',
+  },
+  {
+    id: 't-8',
+    name: 'Coach Vinayak Chougale',
+    role: 'Certified Personal Trainer',
+    branch: 'Ignite Fitness',
+    exp: 'Certified Coach',
+    spec: ['Strength Training', 'Form Correction', 'Fat Loss'],
+    img: '/trainer-vinayak.jpg',
+    pos: 'center 30%',
   },
 ];
 
@@ -59,7 +93,7 @@ export default function TrainersSection() {
                   alt={t.name}
                   fill
                   sizes="(max-width: 900px) 100vw, 33vw"
-                  style={{ objectFit: 'cover' }}
+                  style={{ objectFit: 'cover', objectPosition: t.pos ?? 'center' }}
                 />
                 <div className={styles.imgOverlay} />
                 <span className={styles.expBadge}>{t.exp}</span>
