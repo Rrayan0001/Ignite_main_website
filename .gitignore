@@ -75,6 +75,10 @@ AGENTS.md
 "gym updates.docx"
 "ABOUT US - Webiste.pdf"
 
-# raw source images (served as processed JPGs from public/prime-gallery)
+# keep the organized client documents trackable
+!docs/client/*
+
+# raw source images (served as processed JPGs from public/)
 /images_gym/
+assets/originals/
 
