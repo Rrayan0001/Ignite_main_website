@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ChevronDown, Crown, Dumbbell } from 'lucide-react';
 import { lenisRef } from '@/lib/lenisInstance';
 import styles from './Navbar.module.css';
 
@@ -15,7 +15,14 @@ const navLinks = [
   { label: 'Facilities', href: '/facilities' },
   { label: 'Programs', href: '/classes' },
   { label: 'Membership', href: '/membership' },
-  { label: 'Trainers', href: '/trainers' },
+  {
+    label: 'Trainers',
+    href: '/trainers',
+    children: [
+      { label: 'Ignite Prime', href: '/trainers#prime-trainers', Icon: Crown },
+      { label: 'Ignite Fitness', href: '/trainers#fitness-trainers', Icon: Dumbbell },
+    ],
+  },
   { label: 'Achievements', href: '/achievements' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
@@ -25,8 +32,31 @@ export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState('');
 
   const isActive = (href: string) => pathname === href;
+
+  const scrollToBranch = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const lenis = lenisRef.current;
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -96, duration: 1.1 });
+    } else {
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' });
+    }
+  };
+
+  const handleBranchClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMenuOpen(false);
+    const [path, hash] = href.split('#');
+    if (pathname === path && hash) {
+      e.preventDefault();
+      window.history.replaceState(null, '', href);
+      setActiveHash(`#${hash}`);
+      scrollToBranch(hash);
+    }
+  };
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setMenuOpen(false);
@@ -46,6 +76,13 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    const syncHash = () => setActiveHash(window.location.hash);
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [pathname]);
 
   // Close the mobile menu with Escape key
   useEffect(() => {
@@ -86,14 +123,37 @@ export default function Navbar() {
         {/* Desktop Links */}
         <ul className={styles.links}>
           {navLinks.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className={link.children ? styles.hasDropdown : undefined}>
               <Link
                 href={link.href}
                 className={`${styles.link} ${isActive(link.href) ? styles.linkActive : ''}`}
                 aria-current={isActive(link.href) ? 'page' : undefined}
+                aria-haspopup={link.children ? 'true' : undefined}
               >
                 {link.label}
               </Link>
+              {link.children && <ChevronDown className={styles.chevron} size={12} />}
+
+              {link.children && (
+                <div className={styles.dropdown}>
+                  <span className={styles.dropdownTitle}>Our Trainers</span>
+                  {link.children.map((child) => (
+                    <Link
+                      key={child.href}
+                      href={child.href}
+                      className={`${styles.dropdownLink} ${activeHash === child.href.split('#')[1] ? styles.dropdownLinkActive : ''}`}
+                      onClick={(e) => handleBranchClick(e, child.href)}
+                    >
+                      <child.Icon
+                        size={15}
+                        className={`${styles.dropdownIcon} ${child.label === 'Ignite Prime' ? styles.primeIcon : ''}`}
+                      />
+                      <span>{child.label}</span>
+                      <ArrowUpRight size={13} className={styles.dropdownArrow} />
+                    </Link>
+                  ))}
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -120,7 +180,7 @@ export default function Navbar() {
       <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileOpen : ''}`} id="mobile-menu">
         <ul className={styles.mobileLinks}>
           {navLinks.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className={link.children ? styles.mobileParent : undefined}>
               <Link
                 href={link.href}
                 className={`${styles.mobileLink} ${isActive(link.href) ? styles.mobileLinkActive : ''}`}
@@ -128,6 +188,21 @@ export default function Navbar() {
               >
                 {link.label}
               </Link>
+              {link.children && (
+                <div className={styles.mobileSubLinks}>
+                  {link.children.map((child) => (
+                    <Link
+                      key={child.href}
+                      href={child.href}
+                      className={`${styles.mobileSubLink} ${activeHash === child.href.split('#')[1] ? styles.mobileSubLinkActive : ''}`}
+                      onClick={(e) => handleBranchClick(e, child.href)}
+                    >
+                      <child.Icon size={13} />
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </li>
           ))}
           <li>

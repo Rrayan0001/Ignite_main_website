@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Certified Trainers — IGNITE FITNESS Gym Dharwad',
-  description: 'Meet certified 1-on-1 personal trainers at Ignite Fitness Dharwad specializing in biomechanics, posture, hypertrophy, and fat loss.',
+  title: 'Certified Trainers — IGNITE PRIME & IGNITE FITNESS Dharwad',
+  description: 'Meet the certified 1-on-1 personal trainers of Ignite Prime and Ignite Fitness, Dharwad — specialists in biomechanics, posture, hypertrophy, and fat loss.',
 };
 
 export default function TrainersPage() {
@@ -19,7 +19,7 @@ export default function TrainersPage() {
             OUR <span className={styles.accent}>COACHES</span>.
           </h1>
           <p className={styles.heroSub}>
-            Dedicated 1-on-1 personal trainers specializing in form correction, biomechanics, and goal transformation across our Dharwad branches.
+            Dedicated 1-on-1 personal trainers specializing in form correction, biomechanics, and goal transformation across our Ignite Prime and Ignite Fitness branches.
           </p>
         </div>
       </section>

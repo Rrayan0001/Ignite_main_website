@@ -1,31 +1,211 @@
 .section {
   position: relative;
   background-color: var(--bg-primary);
+  overflow: hidden;
 }
 
 .header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: 56px;
 }
 
-.grid {
+.branch {
+  position: relative;
+  --branch-accent: var(--accent-tomato);
+  --branch-glow: var(--accent-tomato-glow);
+  --branch-dim: var(--accent-tomato-dim);
+}
+
+.branchFitness {
+  --branch-accent: var(--accent-tomato);
+  --branch-glow: var(--accent-tomato-glow);
+  --branch-dim: var(--accent-tomato-dim);
+}
+
+.branchPrime {
+  --branch-accent: #E0218A;
+  --branch-glow: rgba(224, 33, 138, 0.45);
+  --branch-dim: rgba(224, 33, 138, 0.14);
+}
+
+.branch + .branch {
+  margin-top: 72px;
+  padding-top: 64px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.branchHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.branchIdentity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.branchIcon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--branch-accent);
+  background: var(--branch-dim);
+  border: 1px solid var(--branch-accent);
+  box-shadow: 0 0 22px var(--branch-glow);
+}
+
+.branchEyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.branchTitle {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.branchTitle span {
+  color: var(--branch-accent);
+}
+
+.branchDesc {
+  max-width: 430px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.carouselToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.controlsLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+.arrow {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+}
+
+.arrow:hover {
+  color: var(--branch-accent);
+  border-color: var(--branch-accent);
+  background: var(--branch-dim);
+  transform: translateY(-2px);
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 14px 0 28px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  cursor: grab;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
 }
 
 .card {
+  flex: 0 0 clamp(260px, 26vw, 340px);
+  scroll-snap-align: start;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transform: perspective(1200px) rotateY(var(--card-rotate)) scale(var(--card-scale));
+  transform-origin: center center;
+  transition: transform var(--transition-med), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-med);
+  animation: cardEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 59, 48, 0.4);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  transform: perspective(1200px) rotateY(0deg) scale(1.02) translateY(-4px);
+  border-color: var(--branch-accent);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+}
+
+.cardActive {
+  border-color: var(--branch-accent);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 28px var(--branch-dim);
+}
+
+.cardActive .trainerName {
+  animation: nameReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes nameReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    letter-spacing: 0.14em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.03em;
+  }
 }
 
 .imgWrap {
@@ -33,53 +213,73 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
+  background: #26262b;
+}
+
+.imgWrap img {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .imgWrap img {
+  transform: scale(1.06);
 }
 
 .imgOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 30%, #1E1E22 100%);
+  background: linear-gradient(to bottom, transparent 42%, rgba(15, 15, 17, 0.25) 62%, #1E1E22 100%);
+  pointer-events: none;
 }
 
 .expBadge {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  background: var(--accent-tomato);
+  top: 12px;
+  left: 12px;
+  background: var(--branch-accent);
   color: #FFFFFF;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 4px 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px;
   border-radius: 20px;
-  box-shadow: 0 4px 14px var(--accent-tomato-glow);
+  box-shadow: 0 4px 14px var(--branch-glow);
 }
 
-.cardBody {
-  padding: 24px;
-}
-
-.branchTag {
-  font-size: 11px;
+.branchBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-tomato);
-  margin-bottom: 6px;
+  color: #FFFFFF;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(15, 15, 17, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+}
+
+.cardBody {
+  padding: 20px 22px 24px;
 }
 
 .trainerName {
   font-family: var(--font-display);
-  font-size: 26px;
-  letter-spacing: 0.04em;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.03em;
   color: #FFFFFF;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .trainerRole {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .specs {
@@ -92,17 +292,123 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 10px;
   color: #D1D5DB;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 4px;
 }
 
+.carouselFooter {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 2px;
+}
+
+.progress {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--branch-accent);
+  box-shadow: 0 0 12px var(--branch-glow);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.counter {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.counterDivider {
+  color: var(--text-muted);
+  margin: 0 2px;
+}
+
+.swipeHint {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--branch-accent);
+  white-space: nowrap;
+}
+
+@keyframes swipeNudge {
+  0%, 100% { transform: translateX(0); opacity: 0.65; }
+  50% { transform: translateX(5px); opacity: 1; }
+}
+
 @media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .branch + .branch {
+    margin-top: 56px;
+    padding-top: 52px;
+  }
+
+  .branchHead {
+    gap: 14px;
+  }
+
+  .branchDesc {
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  .controls,
+  .controlsLabel {
+    display: none;
+  }
+
+  .track {
+    gap: 16px;
+    padding: 12px 0 22px;
+  }
+
+  .card {
+    flex: 0 0 min(80vw, 330px);
+    transform: perspective(900px) rotateY(var(--card-rotate)) scale(var(--card-scale));
+  }
+
+  .card:not(.cardActive) {
+    opacity: 0.82;
+  }
+
+  .swipeHint {
+    display: inline-flex;
+    animation: swipeNudge 1.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardActive .trainerName,
+  .swipeHint {
+    animation: none !important;
+  }
+
+  .card,
+  .card:hover {
+    transform: none;
+  }
+
+  .card:not(.cardActive) {
+    opacity: 1;
   }
 }
