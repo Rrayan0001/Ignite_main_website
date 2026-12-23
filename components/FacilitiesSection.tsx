@@ -14,7 +14,7 @@ const facilities = [
     id: 'strength',
     Icon: Dumbbell,
     title: 'Strength & Iron Zone',
-    desc: 'Free weights ranging from 2.5kg to 50kg, Olympic lifting platforms, bumper plates, power cages, and Smith machines.',
+    desc: 'Free weights ranging from 2kg to 50kg, Olympic lifting platforms, bumper plates, power cages, and Smith machines.',
     tag: 'Main Floor',
   },
   {

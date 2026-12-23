@@ -37,7 +37,7 @@ export default function ConceptSection() {
           </p>
 
           <p className={styles.body} data-aos="fade-up" data-aos-delay="350">
-            From heavy dumbbell racks (2.5kg to 50kg) and Olympic lifting platforms to precision cardio units
+            From heavy dumbbell racks (2kg to 50kg) and Olympic lifting platforms to precision cardio units
             and high-intensity CrossFit functional arenas, Ignite Fitness provides an empowering, judgment-free sanctuary for everyone.
           </p>
 

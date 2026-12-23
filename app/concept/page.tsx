@@ -15,7 +15,7 @@ const pillars = [
   {
     num: '02',
     title: 'Heavy Iron & Hypertrophy',
-    desc: 'Equipped with heavy dumbbells (2.5kg to 50kg), Olympic lifting platforms, Smith machines, and power cages engineered for serious muscle hypertrophy and strength gains.',
+    desc: 'Equipped with heavy dumbbells (2kg to 50kg), Olympic lifting platforms, Smith machines, and power cages engineered for serious muscle hypertrophy and strength gains.',
   },
   {
     num: '03',

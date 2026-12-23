@@ -23,7 +23,7 @@ export default function AboutPage() {
             WHERE STRENGTH MEETS <span className={styles.accent}>COMMUNITY</span>.
           </h1>
           <p className={styles.heroSub}>
-            Welcome to IGNITE FITNESS — Dharwad’s premier destination for biomechanics, high-performance training, and complete personal transformation.
+            Welcome to IGNITE FITNESS — Dharwad’s premier destination for excellent machines with perfect biomechanics, high-performance training, and complete personal transformation.
           </p>
         </div>
       </section>
@@ -61,7 +61,7 @@ export default function AboutPage() {
                 <span className={styles.statLabel}>Member Rating</span>
               </div>
               <div className={styles.statCard}>
-                <span className={styles.statVal}>50kg</span>
+                <span className={styles.statVal}>2kg–50kg</span>
                 <span className={styles.statLabel}>Dumbbell Range</span>
               </div>
             </div>
@@ -107,7 +107,7 @@ export default function AboutPage() {
               </div>
               <h3 className={styles.reasonTitle}>Variety of Classes</h3>
               <p className={styles.reasonDesc}>
-                General Training, 1-on-1 Personal Training including HIIT, Heavy Strength, CrossFit functional training, and Cardio conditioning.
+                HIIT, Strength &amp; Conditioning, Weight training, CrossFit, Functional and Cardio.
               </p>
             </div>
 
