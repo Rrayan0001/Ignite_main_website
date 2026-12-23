@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import WelcomeAnimationWrapper from "@/components/WelcomeAnimationWrapper";
 import LenisProvider from "@/components/LenisProvider";
 import AosProvider from "@/components/AosProvider";
@@ -11,18 +11,22 @@ import "aos/dist/aos.css";
 import "./globals.css";
 
 // Self-hosted via next/font — exposed as CSS variables consumed by globals.css
-const displayFont = Big_Shoulders({
-  subsets: ["latin"],
-  weight: ["700", "800", "900"],
+const displayFont = localFont({
+  src: "./fonts/big-shoulders-display-latin.woff2",
+  weight: "700 900",
+  style: "normal",
   variable: "--font-big-shoulders",
   display: "swap",
+  fallback: ["sans-serif"],
 });
 
-const bodyFont = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+const bodyFont = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "300 800",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
+  fallback: ["sans-serif"],
 });
 
 export const metadata: Metadata = {
